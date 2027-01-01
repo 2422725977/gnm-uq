@@ -1861,47 +1861,51 @@ def compute_vertex_normals(V: np.ndarray, F: np.ndarray) -> np.ndarray:
 
 def ericson_point_to_tri_np(P: np.ndarray, A: np.ndarray, B: np.ndarray, C: np.ndarray) -> np.ndarray:
     """Exact closest-point-on-triangle distance (Real-Time Collision Detection §5.1.5).
-    Shapes: P, A, B, C all (..., 3) -> returns (...) Euclidean distances.
+    Shapes: P, A, B, C all (..., 3) -> returns (...) Euclidean distances in input float dtype.
     """
+    dt = P.dtype
+    zero = dt.type(0.0)
+    one = dt.type(1.0)
+    eps = dt.type(1e-12 if dt == np.float32 else 1e-18)
     ab = B - A; ac = C - A; ap = P - A
     d1 = np.sum(ab * ap, axis=-1); d2 = np.sum(ac * ap, axis=-1)
-    m1 = (d1 <= 0.0) & (d2 <= 0.0)
+    m1 = (d1 <= zero) & (d2 <= zero)
     Q = A.copy()
 
     bp = P - B
     d3 = np.sum(ab * bp, axis=-1); d4 = np.sum(ac * bp, axis=-1)
-    m2 = (~m1) & (d3 >= 0.0) & (d4 <= d3)
+    m2 = (~m1) & (d3 >= zero) & (d4 <= d3)
     Q = np.where(m2[..., None], B, Q)
 
     vc = d1 * d4 - d3 * d2
-    m3 = (~m1) & (~m2) & (vc <= 0.0) & (d1 >= 0.0) & (d3 <= 0.0)
-    denom3 = np.where(m3, d1 - d3, 1.0)
-    v3 = np.where(m3, d1 / np.where(np.abs(denom3) > 1e-18, denom3, 1.0), 0.0)
+    m3 = (~m1) & (~m2) & (vc <= zero) & (d1 >= zero) & (d3 <= zero)
+    denom3 = np.where(m3, d1 - d3, one)
+    v3 = np.where(m3, d1 / np.where(np.abs(denom3) > eps, denom3, one), zero)
     Q = np.where(m3[..., None], A + v3[..., None] * ab, Q)
 
     cp = P - C
     d5 = np.sum(ab * cp, axis=-1); d6 = np.sum(ac * cp, axis=-1)
-    m4 = (~m1) & (~m2) & (~m3) & (d6 >= 0.0) & (d5 <= d6)
+    m4 = (~m1) & (~m2) & (~m3) & (d6 >= zero) & (d5 <= d6)
     Q = np.where(m4[..., None], C, Q)
 
     vb = d5 * d2 - d1 * d6
-    m5 = (~m1) & (~m2) & (~m3) & (~m4) & (vb <= 0.0) & (d2 >= 0.0) & (d6 <= 0.0)
-    denom5 = np.where(m5, d2 - d6, 1.0)
-    w5 = np.where(m5, d2 / np.where(np.abs(denom5) > 1e-18, denom5, 1.0), 0.0)
+    m5 = (~m1) & (~m2) & (~m3) & (~m4) & (vb <= zero) & (d2 >= zero) & (d6 <= zero)
+    denom5 = np.where(m5, d2 - d6, one)
+    w5 = np.where(m5, d2 / np.where(np.abs(denom5) > eps, denom5, one), zero)
     Q = np.where(m5[..., None], A + w5[..., None] * ac, Q)
 
     va = d3 * d6 - d5 * d4
     d43 = d4 - d3; d56 = d5 - d6
-    m6 = (~m1) & (~m2) & (~m3) & (~m4) & (~m5) & (va <= 0.0) & (d43 >= 0.0) & (d56 >= 0.0)
-    denom6 = np.where(m6, d43 + d56, 1.0)
-    w6 = np.where(m6, d43 / np.where(np.abs(denom6) > 1e-18, denom6, 1.0), 0.0)
+    m6 = (~m1) & (~m2) & (~m3) & (~m4) & (~m5) & (va <= zero) & (d43 >= zero) & (d56 >= zero)
+    denom6 = np.where(m6, d43 + d56, one)
+    w6 = np.where(m6, d43 / np.where(np.abs(denom6) > eps, denom6, one), zero)
     Q = np.where(m6[..., None], B + w6[..., None] * (C - B), Q)
 
     m7 = ~(m1 | m2 | m3 | m4 | m5 | m6)
     s_va = va + vb + vc
-    denom7 = np.where(m7 & (np.abs(s_va) > 1e-18), s_va, 1.0)
-    v7 = np.where(m7, vb / denom7, 0.0)
-    w7 = np.where(m7, vc / denom7, 0.0)
+    denom7 = np.where(m7 & (np.abs(s_va) > eps), s_va, one)
+    v7 = np.where(m7, vb / denom7, zero)
+    w7 = np.where(m7, vc / denom7, zero)
     Q = np.where(m7[..., None], A + v7[..., None] * ab + w7[..., None] * ac, Q)
     return np.linalg.norm(P - Q, axis=-1)
 
@@ -1952,20 +1956,21 @@ def ericson_point_to_tri_torch(P, A, B, C):
 
 def icp_align_and_s2m(scan_v: np.ndarray, pred_v: np.ndarray, pred_tris: np.ndarray,
                       pred_inc: np.ndarray, scan_lm7: np.ndarray, pred_lm7: np.ndarray,
-                      *, with_scale: bool = False, n_icp: int = 15, k_nn: int = 4,
-                      device=None) -> tuple[np.ndarray, np.ndarray, float]:
-    """Proper SO(3) 7-lm init + ICP refinement + exact point-to-triangle scan->mesh distance.
+                      *, with_scale: bool = False, n_icp: int = 15, k_nn: int = 2,
+                      device=None, pred_tree=None, tri_v_f32=None,
+                      skip_s2m: bool = False) -> tuple[np.ndarray, np.ndarray, float]:
+    """Proper SO(3) 7-lm init + single-KDTree inverse-transform ICP + exact point-to-triangle S2M.
     Returns (s2m_dists_mm, pred_v_aligned_mm, lm7_init_rmse_mm).
     """
-    s0, R0, t0 = umeyama_align(pred_lm7, scan_lm7, with_scale=with_scale)
-    lm_err = float(np.sqrt(np.mean(np.sum((s0 * (pred_lm7 @ R0.T) + t0 - scan_lm7) ** 2, axis=1))))
-    pv = s0 * (pred_v @ R0.T) + t0
+    s, R, t = umeyama_align(pred_lm7, scan_lm7, with_scale=with_scale)
+    lm_err = float(np.sqrt(np.mean(np.sum((s * (pred_lm7 @ R.T) + t - scan_lm7) ** 2, axis=1))))
 
     # Subsample up to 4000 scan vertices evenly for fast ICP
     stride = max(1, len(scan_v) // 4000)
     sv_sub = scan_v[::stride]
 
     if device is not None and device.type == "cuda":
+        pv = s * (pred_v @ R.T) + t
         sv_t = torch.as_tensor(sv_sub, dtype=torch.float32, device=device)
         pv_t = torch.as_tensor(pv, dtype=torch.float32, device=device)
         for _ in range(n_icp):
@@ -1981,8 +1986,9 @@ def icp_align_and_s2m(scan_v: np.ndarray, pred_v: np.ndarray, pred_tris: np.ndar
             si, Ri, ti = umeyama_align(src, dst, with_scale=with_scale)
             pv_t = (si * (pv_t.double() @ torch.as_tensor(Ri.T, device=device)) + torch.as_tensor(ti, device=device)).float()
         pv = pv_t.double().cpu().numpy()
+        if skip_s2m:
+            return np.zeros(0, dtype=np.float64), pv, lm_err
 
-        # Exact point-to-triangle distance from ALL scan_v to aligned predicted mesh
         tri_v = torch.as_tensor(pv[pred_tris], dtype=torch.float32, device=device)  # (F, 3, 3)
         inc_t = torch.as_tensor(pred_inc, dtype=torch.long, device=device)  # (V, max_inc)
         dists = np.empty(len(scan_v), dtype=np.float32)
@@ -1991,46 +1997,61 @@ def icp_align_and_s2m(scan_v: np.ndarray, pred_v: np.ndarray, pred_tris: np.ndar
             b = min(a + chunk, len(scan_v))
             q = torch.as_tensor(scan_v[a:b], dtype=torch.float32, device=device)
             Dq = torch.cdist(q, pv_t)
-            top_v = torch.topk(Dq, k=k_nn, dim=1, largest=False).indices  # (c, k)
-            cand_f = inc_t[top_v].reshape(b - a, -1)  # (c, k*max_inc)
+            top_v = torch.topk(Dq, k=k_nn, dim=1, largest=False).indices
+            cand_f = inc_t[top_v].reshape(b - a, -1)
             valid = cand_f >= 0
             cand_safe = torch.clamp(cand_f, min=0)
-            tris_q = tri_v[cand_safe]  # (c, M, 3, 3)
+            tris_q = tri_v[cand_safe]
             pq = q.unsqueeze(1).expand(-1, cand_f.shape[1], -1)
             td = ericson_point_to_tri_torch(pq, tris_q[:, :, 0], tris_q[:, :, 1], tris_q[:, :, 2])
             td = torch.where(valid, td, torch.full_like(td, 1e9))
             dists[a:b] = td.min(dim=1).values.cpu().numpy()
         return dists.astype(np.float64), pv, lm_err
 
-    # CPU NumPy/cKDTree fallback
+    # Fast CPU single-KDTree inverse-transform ICP (1 tree build per mesh instead of 32!)
+    if pred_tree is None:
+        pred_tree = cKDTree(pred_v)
     for _ in range(n_icp):
-        tree = cKDTree(pv)
-        nn_d, nn_i = tree.query(sv_sub, k=1)
+        q_sub = ((sv_sub - t) @ R) / max(s, 1e-12)
+        d_pred, nn_i = pred_tree.query(q_sub, k=1, workers=-1)
+        nn_d = s * d_pred
         thr = float(np.clip(2.5 * np.median(nn_d), 5.0, 25.0))
         keep = nn_d <= thr
         if keep.sum() < 20:
             break
-        si, Ri, ti = umeyama_align(pv[nn_i[keep]], sv_sub[keep], with_scale=with_scale)
-        pv = si * (pv @ Ri.T) + ti
+        s_new, R_new, t_new = umeyama_align(pred_v[nn_i[keep]], sv_sub[keep], with_scale=with_scale)
+        converged = (
+            abs(s_new - s) < 1e-4
+            and float(np.linalg.norm(t_new - t)) < 0.02
+            and float(np.linalg.norm(R_new - R)) < 5e-4
+        )
+        s, R, t = s_new, R_new, t_new
+        if converged:
+            break
+    pv = s * (pred_v @ R.T) + t
+    if skip_s2m:
+        return np.zeros(0, dtype=np.float64), pv, lm_err
 
-    tree = cKDTree(pv)
-    _, top_v = tree.query(scan_v, k=k_nn)
+    q_all = ((scan_v - t) @ R) / max(s, 1e-12)
+    _, top_v = pred_tree.query(q_all, k=k_nn, workers=-1)
     if k_nn == 1:
         top_v = top_v[:, None]
-    tri_v = pv[pred_tris]  # (F, 3, 3)
-    dists = np.empty(len(scan_v), dtype=np.float64)
+    tri_v = pred_v[pred_tris].astype(np.float32) if tri_v_f32 is None else tri_v_f32
+    q_f32 = q_all.astype(np.float32)
+    dists = np.empty(len(scan_v), dtype=np.float32)
     chunk = 1024
+    inf32 = np.float32(1e9)
     for a in range(0, len(scan_v), chunk):
         b = min(a + chunk, len(scan_v))
         cand_f = pred_inc[top_v[a:b]].reshape(b - a, -1)
         valid = cand_f >= 0
         cand_safe = np.maximum(cand_f, 0)
         tq = tri_v[cand_safe]
-        pq = np.broadcast_to(scan_v[a:b, None, :], (b - a, cand_f.shape[1], 3))
+        pq = np.broadcast_to(q_f32[a:b, None, :], (b - a, cand_f.shape[1], 3))
         td = ericson_point_to_tri_np(pq, tq[:, :, 0], tq[:, :, 1], tq[:, :, 2])
-        td = np.where(valid, td, 1e9)
+        td = np.where(valid, td, inf32)
         dists[a:b] = td.min(axis=1)
-    return dists, pv, lm_err
+    return dists.astype(np.float64) * s, pv, lm_err
 
 
 def compute_ause(errors: np.ndarray, uncertainties: np.ndarray, n_bins: int = 100) -> float:
@@ -2174,18 +2195,63 @@ def compute_hm_vertex_sds(P, alpha_id: np.ndarray, Cov_id: np.ndarray, device=No
     return sd_iso, sd_norm
 
 
-def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, subj_names,
-                      challenges, device=None):
+def compute_naive_hm_ev(P, alpha_id, scans_dict, subj_ids, subj_names, device=None) -> np.ndarray:
+    """Fast metrical-only alignment + hockey_mask vertex->scan distance cache for identical-alpha reuse."""
     N = len(alpha_id)
     hm_idx = P["hm_in_se"]
     se_T, se_B, se_tris, se_inc = P["se_T"], P["se_B_id"], P["se_tris"], P["se_inc_tris"]
     lm7_T, lm7_G = P["lm7_T"], P["lm7_G"]
+    scan_tree = {sname: cKDTree(sd["v"]) for sname, sd in scans_dict.items()}
+    ev_mat = np.zeros((N, len(hm_idx)), dtype=np.float32)
+    t0 = time.perf_counter()
+    for i in range(N):
+        sname = str(subj_names[subj_ids[i]])
+        sd = scans_dict[sname]
+        pred_v = (se_T + np.einsum("vdk,k->vd", se_B, alpha_id[i])) * 1000.0
+        pred_lm7 = (lm7_T + np.einsum("qdk,k->qd", lm7_G, alpha_id[i])) * 1000.0
+        _, pv_met, _ = icp_align_and_s2m(
+            sd["v"], pred_v, se_tris, se_inc, sd["lm7"], pred_lm7,
+            with_scale=False, n_icp=15, k_nn=2, device=device, skip_s2m=True,
+        )
+        ev, _ = scan_tree[sname].query(pv_met[hm_idx], k=1, workers=-1)
+        ev_mat[i] = ev.astype(np.float32)
+    print(f"    [reuse cache] computed naive hm_ev in {time.perf_counter() - t0:.1f}s", flush=True)
+    return ev_mat
+
+
+def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, subj_names,
+                      challenges, device=None, save_ev_path: Path | None = None,
+                      reuse_geom: tuple[dict, np.ndarray] | None = None):
+    N = len(alpha_id)
+    hm_idx = P["hm_in_se"]
+    se_T, se_B, se_tris, se_inc = P["se_T"], P["se_B_id"], P["se_tris"], P["se_inc_tris"]
+    lm7_T, lm7_G = P["lm7_T"], P["lm7_G"]
+    sp_iso, sp_norm, ause_norm, cov_iso, cov_norm = [], [], [], [], []
+    if reuse_geom is not None:
+        track_b, ev_mat = reuse_geom
+        for i in range(N):
+            ev = ev_mat[i].astype(np.float64)
+            s_i = sd_iso_mm[i].astype(np.float64)
+            s_n = sd_norm_mm[i].astype(np.float64)
+            sp_iso.append(float(stats.spearmanr(ev, s_i).statistic))
+            sp_norm.append(float(stats.spearmanr(ev, s_n).statistic))
+            ause_norm.append(compute_ause(ev, s_n))
+            cov_iso.append(float((ev <= CHI2_3_90_SQRT * s_i).mean()))
+            cov_norm.append(float((ev <= Z90 * s_n).mean()))
+        track_c = dict(
+            spearman_iso_med=float(np.nanmedian(sp_iso)),
+            spearman_norm_med=float(np.nanmedian(sp_norm)),
+            ause_norm_med=float(np.nanmedian(ause_norm)),
+            cov90_iso_3d=float(np.mean(cov_iso)),
+            cov90_norm_1d=float(np.mean(cov_norm)),
+        )
+        return track_b, track_c
+
     met_med, met_mean, met_std, init_errs = [], [], [], []
     nonmet_med, nonmet_mean, nonmet_std = [], [], []
-    sp_iso, sp_norm, ause_norm, cov_iso, cov_norm = [], [], [], [], []
+    ev_mat = np.zeros((N, len(hm_idx)), dtype=np.float32) if save_ev_path is not None else None
     t0 = time.perf_counter()
 
-    # Cache KDTree per subject scan on CPU or tensor on GPU
     scan_gpu = {}
     scan_tree = {}
     for sname, sd in scans_dict.items():
@@ -2199,10 +2265,13 @@ def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, 
         sd = scans_dict[sname]
         pred_v = (se_T + np.einsum("vdk,k->vd", se_B, alpha_id[i])) * 1000.0
         pred_lm7 = (lm7_T + np.einsum("qdk,k->qd", lm7_G, alpha_id[i])) * 1000.0
+        pred_tree = None if (device is not None and device.type == "cuda") else cKDTree(pred_v)
+        tri_v_f32 = None if (device is not None and device.type == "cuda") else pred_v[se_tris].astype(np.float32)
 
         d_met, pv_met, lm_e = icp_align_and_s2m(
             sd["v"], pred_v, se_tris, se_inc, sd["lm7"], pred_lm7,
-            with_scale=False, n_icp=15, k_nn=4, device=device,
+            with_scale=False, n_icp=15, k_nn=2, device=device,
+            pred_tree=pred_tree, tri_v_f32=tri_v_f32,
         )
         met_med.append(float(np.median(d_met)))
         met_mean.append(float(np.mean(d_met)))
@@ -2211,13 +2280,13 @@ def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, 
 
         d_nm, _, _ = icp_align_and_s2m(
             sd["v"], pred_v, se_tris, se_inc, sd["lm7"], pred_lm7,
-            with_scale=True, n_icp=15, k_nn=4, device=device,
+            with_scale=True, n_icp=15, k_nn=2, device=device,
+            pred_tree=pred_tree, tri_v_f32=tri_v_f32,
         )
         nonmet_med.append(float(np.median(d_nm)))
         nonmet_mean.append(float(np.mean(d_nm)))
         nonmet_std.append(float(np.std(d_nm)))
 
-        # Track C: per-vertex distance from aligned GNM hockey_mask verts to cropped GT scan
         hm_v = pv_met[hm_idx]
         if device is not None and device.type == "cuda":
             sv_t = scan_gpu[sname]
@@ -2227,7 +2296,9 @@ def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, 
                 b = min(a + 512, len(hm_v))
                 ev[a:b] = torch.cdist(hv_t[a:b], sv_t).min(dim=1).values.cpu().numpy()
         else:
-            ev, _ = scan_tree[sname].query(hm_v, k=1)
+            ev, _ = scan_tree[sname].query(hm_v, k=1, workers=-1)
+        if ev_mat is not None:
+            ev_mat[i] = ev.astype(np.float32)
 
         s_i = sd_iso_mm[i].astype(np.float64)
         s_n = sd_norm_mm[i].astype(np.float64)
@@ -2236,6 +2307,11 @@ def eval_3d_tracks_bc(P, alpha_id, sd_iso_mm, sd_norm_mm, scans_dict, subj_ids, 
         ause_norm.append(compute_ause(ev, s_n))
         cov_iso.append(float((ev <= CHI2_3_90_SQRT * s_i).mean()))
         cov_norm.append(float((ev <= Z90 * s_n).mean()))
+        if N >= 100 and (i + 1) % 100 == 0:
+            print(f"    [3D eval] {i + 1}/{N} ({time.perf_counter() - t0:.1f}s)", flush=True)
+
+    if ev_mat is not None and save_ev_path is not None:
+        atomic_savez(save_ev_path, ev_mat=ev_mat)
 
     met_med = np.array(met_med); met_mean = np.array(met_mean); met_std = np.array(met_std)
     nonmet_med = np.array(nonmet_med); nonmet_mean = np.array(nonmet_mean); nonmet_std = np.array(nonmet_std)
@@ -2504,8 +2580,26 @@ def main():
             print(f"[Stage 3 fit] {mname:16s} done in {time.perf_counter() - t0:.1f}s", flush=True)
 
         track_a = eval_track_a(meas_pred, meas_sd, gt_meas, subj_ids, challenges)
+        reuse_geom = None
+        naive_ev_path = ckpt_dir / "now_naive_hm_ev.npz"
+        naive_eval_json = ckpt_dir / "now_3d_eval_naive.json"
+        naive_npz = ckpt_dir / "now_method_naive.npz"
+        if (mname in ("sandwich_eb", "sandwich_eb_now")
+                and naive_eval_json.exists() and naive_npz.exists()):
+            naive_al = np.load(naive_npz, allow_pickle=False)["alpha_id"]
+            if np.allclose(al, naive_al, atol=1e-4):
+                naive_tb = json.loads(naive_eval_json.read_text(encoding="utf-8"))["track_b"]
+                if naive_ev_path.exists():
+                    ev_mat = np.load(naive_ev_path, allow_pickle=False)["ev_mat"]
+                else:
+                    ev_mat = compute_naive_hm_ev(P, naive_al, scans_dict, subj_ids, subj_names, device=device)
+                    atomic_savez(naive_ev_path, ev_mat=ev_mat)
+                reuse_geom = (naive_tb, ev_mat)
+                print(f"    [reuse geom] {mname} reusing naive Track B & hm_ev (<1s)", flush=True)
         track_b, track_c = eval_3d_tracks_bc(
             P, al, sd_iso, sd_norm, scans_dict, subj_ids, subj_names, challenges, device=device,
+            save_ev_path=(naive_ev_path if mname == "naive" else None),
+            reuse_geom=reuse_geom,
         )
         m_res = dict(track_a=track_a, track_b=track_b, track_c=track_c)
         atomic_write_json(eval_json, m_res)
