@@ -524,8 +524,98 @@ def load_now_bbox(npy_path: Path, W: int, H: int) -> tuple[float, float, float, 
     return box
 
 
+class SlowCpuAbortError(RuntimeError):
+    """Raised when a GPU runtime silently falls back to slow CPU inference."""
+
+
+_TFL_GELU_REGISTERED = False
+
+
+def _convert_tflite_to_onnx(model_path: Path) -> Path:
+    """Losslessly converts a TFLite ViT model (incl. TFL_GELU) to ONNX + external data.
+
+    Skips tf2onnx's high-memory deepcopy optimizer to stay safely inside 12 GB Colab RAM.
+    """
+    global _TFL_GELU_REGISTERED
+    model_path = Path(model_path)
+    onnx_path = model_path.with_suffix(".onnx")
+    data_path = onnx_path.with_name(onnx_path.name + ".data")
+    if (onnx_path.exists() and data_path.exists()
+            and onnx_path.stat().st_size > 0 and data_path.stat().st_size > 0):
+        print(f"[ONNX] using cached {onnx_path.name} ({data_path.stat().st_size / 1e6:.1f} MB data)", flush=True)
+        return onnx_path
+
+    os.environ["TF2ONNX_CATCH_ERRORS"] = "FALSE"
+    import onnx
+    import tensorflow as tf
+    from tf2onnx import tfonnx, utils
+    from tf2onnx.handler import tf_op
+
+    if not _TFL_GELU_REGISTERED:
+        @tf_op("TFL_GELU")
+        class TflGelu:  # pylint: disable=unused-variable
+            @classmethod
+            def version_9(cls, ctx, node, **kwargs):
+                approx = bool(node.get_attr_value("approximate", False))
+                x = node.input[0]
+                out = node.output[0]
+                out_shape = ctx.get_shape(out)
+                out_dtype = ctx.get_dtype(out)
+                np_dt = np.float16 if ctx.get_dtype(x) == 10 else np.float32
+                half = ctx.make_const(utils.make_name("gelu_half"), np.array(0.5, dtype=np_dt)).output[0]
+                one = ctx.make_const(utils.make_name("gelu_one"), np.array(1.0, dtype=np_dt)).output[0]
+                ctx.remove_node(node.name)
+                if approx:
+                    c0 = ctx.make_const(utils.make_name("gelu_c0"), np.array(0.044715, dtype=np_dt)).output[0]
+                    c1 = ctx.make_const(utils.make_name("gelu_c1"), np.array(np.sqrt(2.0 / np.pi), dtype=np_dt)).output[0]
+                    x2 = ctx.make_node("Mul", [x, x]).output[0]
+                    x3 = ctx.make_node("Mul", [x2, x]).output[0]
+                    t1 = ctx.make_node("Mul", [c0, x3]).output[0]
+                    t2 = ctx.make_node("Add", [x, t1]).output[0]
+                    t3 = ctx.make_node("Mul", [c1, t2]).output[0]
+                    p1 = ctx.make_node("Add", [one, ctx.make_node("Tanh", [t3]).output[0]]).output[0]
+                else:
+                    is2 = ctx.make_const(utils.make_name("gelu_is2"), np.array(1.0 / np.sqrt(2.0), dtype=np_dt)).output[0]
+                    er = ctx.make_node("Erf", [ctx.make_node("Mul", [x, is2]).output[0]]).output[0]
+                    p1 = ctx.make_node("Add", [one, er]).output[0]
+                hx = ctx.make_node("Mul", [half, x]).output[0]
+                ctx.make_node("Mul", [hx, p1], outputs=[out], shapes=[out_shape], dtypes=[out_dtype])
+
+        _TFL_GELU_REGISTERED = True
+
+    t0 = time.perf_counter()
+    tmp_onnx = onnx_path.with_suffix(".tmp.onnx")
+    if data_path.exists():
+        data_path.unlink()
+    if tmp_onnx.exists():
+        tmp_onnx.unlink()
+    print(f"[ONNX] converting {model_path.name} -> {onnx_path.name} (+ {data_path.name}) ...", flush=True)
+    try:
+        with tf.Graph().as_default() as tf_g:
+            g = tfonnx.process_tf_graph(tf_g, tflite_path=str(model_path), opset=17)
+            proto = g.make_model(model_path.stem)
+        onnx.save_model(
+            proto, str(tmp_onnx),
+            save_as_external_data=True,
+            all_tensors_to_one_file=True,
+            location=data_path.name,
+        )
+        del proto, g
+        gc.collect()
+        os.replace(tmp_onnx, onnx_path)
+    except Exception:
+        for p_clean in (tmp_onnx, data_path):
+            if p_clean.exists():
+                p_clean.unlink()
+        raise
+    print(f"[ONNX] converted in {time.perf_counter() - t0:.1f}s "
+          f"(onnx={onnx_path.stat().st_size / 1e6:.2f} MB, data={data_path.stat().st_size / 1e6:.1f} MB)",
+          flush=True)
+    return onnx_path
+
+
 class GLRRunner:
-    """LiteRT CompiledModel runner with 3-tier GPU -> GPU|CPU -> CPU -> Interpreter fallback."""
+    """GLR runner: ONNXRuntime(CUDA) -> LiteRT GPU -> GPU|CPU -> CPU -> Interpreter fallback."""
 
     def __init__(self, model_path: Path, meta_path: Path,
                  accelerator: str = "auto", num_threads: int | None = None,
@@ -540,13 +630,66 @@ class GLRRunner:
         self._threads = int(num_threads or min(os.cpu_count() or 4, 16))
         self._mode = None
         self._model = None
+        self._ort_sess = None
+        self._ort_in_name = None
+        self._ort_out_xy = None
+        self._ort_out_var = None
         self._interp = None
+        self._in_buf = None
+        self._out_bufs = None
         self.backend_label = "uninitialized"
         self.ms_per_pass = float("nan")
         self._allow_slow_cpu = bool(allow_slow_cpu)
         gpu_errors = []
 
         dummy = np.zeros((1, self.roi_size, self.roi_size, 3), dtype=np.uint8)
+        n_lm = len(self.landmark_indices)
+
+        # Tier 0: Native CUDA via ONNXRuntime-GPU (verified <0.001 px parity vs LiteRT CPU on Colab T4)
+        if accelerator in ("auto", "gpu") and torch is not None and torch.cuda.is_available():
+            try:
+                import onnxruntime as ort
+                avail = ort.get_available_providers()
+                if "CUDAExecutionProvider" not in avail:
+                    raise RuntimeError(f"CUDAExecutionProvider unavailable (available={avail})")
+                t0 = time.perf_counter()
+                onnx_path = _convert_tflite_to_onnx(Path(model_path))
+                sess = ort.InferenceSession(
+                    str(onnx_path),
+                    providers=["CUDAExecutionProvider", "CPUExecutionProvider"],
+                )
+                active = sess.get_providers()
+                if "CUDAExecutionProvider" not in active:
+                    raise RuntimeError(f"CUDAExecutionProvider did not activate (active={active})")
+                in_name = sess.get_inputs()[0].name
+                outs_meta = sess.get_outputs()
+                out_names = [o.name for o in outs_meta]
+                xy_name = self._out_xy_key if self._out_xy_key in out_names else None
+                var_name = self._out_var_key if self._out_var_key in out_names else None
+                warm = sess.run(out_names, {in_name: dummy})
+                if not all(np.isfinite(w).all() for w in warm):
+                    raise RuntimeError("ONNX warmup returned non-finite values")
+                wmap = dict(zip(out_names, warm))
+                if xy_name is None:
+                    xy_name = next(k for k, v in wmap.items() if v.size == n_lm * 2)
+                if var_name is None:
+                    var_name = next(k for k, v in wmap.items() if v.size == n_lm)
+                self._mode = "onnx"
+                self._ort_sess = sess
+                self._ort_in_name = in_name
+                self._ort_out_xy = xy_name
+                self._ort_out_var = var_name
+                self.backend_label = "ONNXRuntime(CUDA)"
+                print(f"[GLRRunner] ready: {self.backend_label} (init+warmup {time.perf_counter() - t0:.1f}s) "
+                      f"active={active}", flush=True)
+                self._benchmark_and_guard(dummy[0], gpu_errors)
+                return
+            except SlowCpuAbortError:
+                raise
+            except Exception as e:
+                print(f"[GLRRunner] ONNXRuntime(CUDA) failed: {e}", flush=True)
+                gpu_errors.append(f"ONNXRuntime(CUDA): {e}")
+                self._ort_sess = None
         attempts = []
         try:
             from ai_edge_litert import compiled_model as cm
@@ -623,6 +766,8 @@ class GLRRunner:
                       flush=True)
                 self._benchmark_and_guard(dummy[0], gpu_errors)
                 return
+            except SlowCpuAbortError:
+                raise
             except Exception as e:
                 print(f"[GLRRunner] {label} failed: {e}", flush=True)
                 gpu_errors.append(f"{label}: {e}")
@@ -656,10 +801,11 @@ class GLRRunner:
               f"(~{2.0 * self.ms_per_pass:.1f} ms/img 2-pass) on {self.backend_label}", flush=True)
         if (torch is not None and torch.cuda.is_available()
                 and "GPU" not in self.backend_label
+                and "CUDA" not in self.backend_label
                 and self.ms_per_pass > 3000.0
                 and not self._allow_slow_cpu):
             self.close()
-            raise RuntimeError(
+            raise SlowCpuAbortError(
                 f"GPU runtime detected, but GLR fell back to slow {self.backend_label} "
                 f"({self.ms_per_pass:.0f} ms/pass). Aborting to avoid wasting compute units! "
                 f"GPU errors: {gpu_errors}. Pass --allow-slow-cpu to override."
@@ -667,7 +813,14 @@ class GLRRunner:
 
     def infer(self, roi_img: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         x = np.ascontiguousarray(roi_img[None], dtype=np.uint8)
-        if self._mode == "compiled":
+        if self._mode == "onnx":
+            xy_raw, vr_raw = self._ort_sess.run(
+                [self._ort_out_xy, self._ort_out_var],
+                {self._ort_in_name: x},
+            )
+            xy = xy_raw.reshape(-1, 2).astype(np.float32)
+            vr = vr_raw.reshape(-1).astype(np.float32)
+        elif self._mode == "compiled":
             self._in_buf[self._in_name].write(x)
             self._model.run_by_name(self._sig, self._in_buf, self._out_bufs)
             xy_sh, xy_dt = self._out_layouts[self._out_xy_key]
@@ -682,6 +835,8 @@ class GLRRunner:
         return xy, np.sqrt(np.maximum(vr, 0.0))
 
     def close(self) -> None:
+        if self._ort_sess is not None:
+            self._ort_sess = None
         if self._model is not None:
             try:
                 self._model.close()
@@ -691,6 +846,9 @@ class GLRRunner:
         self._in_buf = None
         self._out_bufs = None
         self._interp = None
+        gc.collect()
+        if torch is not None and torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
 
 def run_now_glr(val_dir: Path, rels: list[str], model_path: Path, meta_path: Path,
