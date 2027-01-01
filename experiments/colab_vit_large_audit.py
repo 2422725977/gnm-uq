@@ -137,11 +137,23 @@ def load_json_if_exists(path: Path, default):
 def select_torch_device(device_arg: str = "auto"):
     if device_arg == "cpu" or torch is None:
         return None
-    if device_arg == "cuda":
-        if not torch.cuda.is_available():
+    if not torch.cuda.is_available():
+        if device_arg == "cuda":
             raise RuntimeError("CUDA requested (--device cuda) but torch.cuda.is_available() is False")
-        return torch.device("cuda")
-    return torch.device("cuda") if torch.cuda.is_available() else None
+        return None
+    dev = torch.device("cuda")
+    try:
+        a = torch.eye(4, dtype=torch.float64, device=dev)
+        torch.linalg.solve_ex(a, a)
+        torch.linalg.cholesky_ex(a)
+        torch.cuda.synchronize()
+        return dev
+    except Exception as e:
+        if device_arg == "cuda":
+            raise
+        print(f"[Compute] PyTorch CUDA float64 linalg unsupported on this GPU/build ({e}); "
+              "falling back to NumPy/LAPACK CPU", flush=True)
+        return None
 
 
 # ----------------------------------------------------------------------------- downloads
@@ -444,7 +456,7 @@ class GLRRunner:
         n_lm = len(self.landmark_indices)
 
         # Tier 0: Native CUDA via ONNXRuntime-GPU (verified <0.001 px parity vs LiteRT CPU on Colab T4)
-        if accelerator in ("auto", "gpu") and torch is not None and torch.cuda.is_available():
+        if accelerator in ("auto", "gpu"):
             try:
                 import onnxruntime as ort
                 avail = ort.get_available_providers()
@@ -1100,9 +1112,14 @@ def fit_batch_torch(P, coords, sigs, *, mode="bayes", obs_mask=None,
     """Batched Marquardt LM fitter in float64 on PyTorch CUDA (or CPU fallback)."""
     n, L = coords.shape[0], P["L"]
     if device is None:
-        return [fit_image(P, coords[i].astype(np.float64), sigs[i].astype(np.float64),
-                          mode=mode, obs_mask=obs_mask, f_init=f_init, n_iters=n_iters)
-                for i in range(n)]
+        t0 = time.perf_counter()
+        out_cpu = []
+        for i in range(n):
+            out_cpu.append(fit_image(P, coords[i].astype(np.float64), sigs[i].astype(np.float64),
+                                     mode=mode, obs_mask=obs_mask, f_init=f_init, n_iters=n_iters))
+            if n >= 50 and ((i + 1) % 50 == 0 or i + 1 == n):
+                print(f"  [fit CPU] {i + 1}/{n} ({time.perf_counter() - t0:.1f}s)", flush=True)
+        return out_cpu
 
     Pt = _stage_problem_torch(P, device)
     hm = P["gmasks"]["hockey_mask"]
