@@ -128,7 +128,7 @@ def select_torch_device(device_arg: str = "auto"):
         return None
     dev = torch.device("cuda")
     try:
-        a = torch.eye(4, dtype=torch.float64, device=dev)
+        a = torch.eye(64, dtype=torch.float64, device=dev).unsqueeze(0).repeat(2, 1, 1).contiguous()
         torch.linalg.solve_ex(a, a)
         torch.linalg.cholesky_ex(a)
         torch.cuda.synchronize()
