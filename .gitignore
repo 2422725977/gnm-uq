@@ -1,0 +1,16 @@
+# Datasets, model weights & caches
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Binary caches & portrait-derived overlays (do not commit FFHQ/LFW face crops)
+results/*.npz
+results/stress_v2_ckpt/
+results/fit_overlay_*.png
+results/fitv2_*.png
+results/fitv3_*.png
+results/glr_overlay_*.png
+results/lfw_fit_*.png
+results/lfw_glr_overlay_*.png

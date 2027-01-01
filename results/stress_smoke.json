@@ -1,0 +1,3282 @@
+{
+ "args": {
+  "seeds": 1,
+  "n_eb": 20,
+  "n_fit": 30,
+  "n_cf": 40,
+  "n_test": 50,
+  "regimes": [
+   "R1_short_range_t5"
+  ],
+  "tag": "stress_smoke"
+ },
+ "region_names": [
+  "eyes",
+  "upper_lip",
+  "lower_lip",
+  "teeth",
+  "tongue",
+  "ears",
+  "hockey_mask",
+  "outer_skin"
+ ],
+ "region_true_mult": [
+  1.25,
+  0.35,
+  0.35,
+  0.5,
+  0.4,
+  0.45,
+  0.5,
+  0.55
+ ],
+ "region_sig50": [
+  0.6,
+  1.2,
+  1.22,
+  1.46,
+  1.36,
+  3.33,
+  1.45,
+  2.2
+ ],
+ "regimes": {
+  "R1_short_range_t5": {
+   "summary": {
+    "methods": {
+     "naive": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.905,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.72,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.6049383666290136,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.664683606733099,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.6464226244863287,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.212198129237724,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.5477600013123345,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.532060681771542,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.816830532155588,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.821874186742694,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.1929618219833928,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.6800584952836215,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.03440753191908,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.1819944747523303,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.478857118403583,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.6279915042550506,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.011666666666666678,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.98,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.92,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.9334260075228378,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.1533752944107447,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.9088526954214817,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.072600699338934,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.185226614351549,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.7670636741734995,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.92,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 4.987739374835733,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.66,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8809523809523809,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8809523809523809,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.809975125838,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.9342105263157895,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9473684210526315,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.6729364466986176,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.905,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.7670636741734995,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.06119236542492374,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.04675734714880709,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.30014577409445703,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.07838968252690616,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.0638427785185297,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.04473068601455151,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.36566959174195246,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.09886330711279648,
+        "sd": 0.0
+       }
+      }
+     },
+     "gnm_style": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.9,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.7,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.6254771463367628,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.7725108698033107,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.7167870558050753,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.282450085150725,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.607338701550809,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.5993062892739682,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.8232983115098782,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7995142872272888,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.193300388367365,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.671595342193061,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0411944538466371,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.176354539470862,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.4687866102987777,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.6265413939684013,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.013333333333333327,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.925,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.634472204791726,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.451089373670391,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.7678670427287724,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.793540037693613,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.190621244006197,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.911742164721125,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.88,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 4.480244901034278,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.695,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8571428571428571,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8809523809523809,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.95569437643685,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.9210526315789473,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9605263157894737,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.8150170449134615,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.925,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.911742164721125,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.06363068178231641,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.055545080169717716,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.3028159722446444,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.07973694061720606,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.0669490166879211,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.0549350640735936,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.36711193027043243,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.10090452820623524,
+        "sd": 0.0
+       }
+      }
+     },
+     "temp_ml": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.72,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.74,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.8,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.52,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.7187055927205355,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 1.8678341322621614,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 2.8265795976511505,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 3.755645957813934,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.8699861619676112,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 2.5421913201119453,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.770394089795628,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7428699811914625,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.0883540171764616,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.5786926721324133,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.9728788818503341,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.0979694761577117,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.5082664352003412,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.5863786078013667,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.09416666666666666,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.98,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.935,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.8994869276577493,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.547105014190605,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.5368452766560416,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 6.736571351010957,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.828479056543449,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.930002142378838,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.94,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.051486820450538,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.735,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.7261904761904762,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9404761904761905,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.008919618041606,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8289473684210527,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9210526315789473,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.797838393375349,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.935,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.930002142378838,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.028432698959327696,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.0177208398082523,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.2627805205733871,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.04301175740075785,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.029661872233222565,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.01669419610081519,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.336680623653911,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.05630982664207261,
+        "sd": 0.0
+       }
+      }
+     },
+     "temp_cov": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.94,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.82,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.901519536619995,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 4.151859219261339,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 4.746030787513847,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 7.368801277166356,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 5.321388420812124,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 5.042052705140385,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.9898743922246224,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9934076063900679,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.3527975560065024,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.9405694986406758,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.3012479669318748,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.3750073810172256,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.671962732593347,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.7437081616867007,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.06500000000000002,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.9,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.426696970542388,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.295615195803589,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 4.1919730747064365,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.995600986760637,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 5.094880912095351,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 4.2274715569532635,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.84,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.14591309601911,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.54,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.9404761904761905,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8690476190476191,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.215417828438283,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.9342105263157895,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9210526315789473,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.17040215355501,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.2274715569532635,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.12747468600646872,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.11259110065449396,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.36578075208496497,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.14186875458407336,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.1341309120942962,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.11140465766188429,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.4140155294459223,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.17068581463782254,
+        "sd": 0.0
+       }
+      }
+     },
+     "reg_diag_eb": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.7,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.68,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.785,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.52,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.715329580893595,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 1.8191443795521625,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 2.7136612676486096,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 3.6863949700824343,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.7420087926624075,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 2.4836325495442004,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.7788341716012884,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7334254318240163,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.0409796151280724,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.596300723049936,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.970014190774943,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.0927385424270128,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.5113072003838854,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.5789172888650715,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.08583333333333332,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.925,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.6156888024847165,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.4207926313732226,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.8798266688058334,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 6.3483073100661365,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.9271211068806156,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.816153853182477,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.9,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 4.865294519198627,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.685,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.7023809523809523,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9166666666666666,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.8749733234071817,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8289473684210527,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9210526315789473,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.703410522307925,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.785,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.925,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.816153853182477,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.02710313865725335,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.02020803556054122,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.2583412313436208,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.03999423772780034,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.028537479536711506,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.019557686882194385,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.33473043962782173,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.05339532455134975,
+        "sd": 0.0
+       }
+      }
+     },
+     "gls_eb_global": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.74,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.82,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.0,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.835,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.5,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.8273984058345603,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.048123361216559,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 2.9060291527255213,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 3.9269537582757126,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.936345854716225,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 2.677126169513088,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.7439534922479911,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7587275944245911,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9892146029486287,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.42469095767127,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.9750183351331486,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.017032966123321,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.3869938330976268,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.5443376053869557,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.05416666666666665,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.98,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.925,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.367852521685725,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.536487198961462,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.690059670533277,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 6.634428384462751,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.463596007199225,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.8072069439108045,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.96,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.456470771617558,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.715,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.7857142857142857,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9047619047619048,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.8574895941475154,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8552631578947368,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9210526315789473,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.69782252115167,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.835,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.925,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.8072069439108045,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.03208490396928238,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.02109400093186432,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.2650888064252397,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.04661251929457877,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.03366992022974958,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.02011822010654499,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.33955486700515597,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.06046399563728877,
+        "sd": 0.0
+       }
+      }
+     },
+     "gls_eb_reg": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.74,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.82,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.83,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.54,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.8440161434904447,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 1.9986311209570509,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 2.806982327942639,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 3.8535740370157066,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.8791865439797077,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 2.62580090735146,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.7396049466400433,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7465863442093859,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9352652706419623,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.3757277122955627,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.9780822370415504,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 0.9838387204340611,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.3551420069923006,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.5259430892425628,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.04666666666666666,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.84,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.92,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.051250351780895,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.0157298711428435,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.5632029219702157,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 7.402502410027186,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.6548615571914507,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 4.008171388730285,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.96,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.379660905418081,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.73,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.7380952380952381,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8809523809523809,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.044118745826732,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.881578947368421,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9342105263157895,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.9091930975747204,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.83,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 4.008171388730285,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.030857175090831444,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.025209449087513186,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.2621441418533061,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.043842126103551184,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.032533110911945745,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.024810147617429088,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.3375162558656694,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.05749418211768534,
+        "sd": 0.0
+       }
+      }
+     },
+     "sandwich_eb": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.8,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.85,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.58,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.23638586250268,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.2624799095344805,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.24049302352842,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 4.485519274696936,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.187803677134905,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.056219517565629,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.816830532155588,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.821874186742694,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 1.1929618219833928,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.6800584952836215,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 1.03440753191908,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 1.1819944747523303,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.5111363166920406,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.6317079335873602,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.06333333333333332,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.94,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.88,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.98,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.92,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.9030268247633653,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.1490565958461474,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.8820024676383778,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 5.056490655129498,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.453431441376955,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.7476441358443475,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.9,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.0125694420683,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.675,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.8095238095238095,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8809523809523809,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.796772660108702,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.881578947368421,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9473684210526315,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.6458404457339744,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.85,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.7476441358443475,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.044341493960784274,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.043143570810608656,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.2803228796839779,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.05966506704611015,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.04620793813810689,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.04196749177606571,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.3508827161629168,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.07681738224947238,
+        "sd": 0.0
+       }
+      }
+     },
+     "oracle": {
+      "raw": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.76,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.86,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.9,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 0.82,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.98,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.835,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.54,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.0403467521742864,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 2.1651820286730494,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 2.9744333141414363,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 4.159647147025493,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 4.032762631976646,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 2.834902310503567,
+        "sd": 0.0
+       },
+       "rmse_mm": {
+        "outer_eye_dist": {
+         "mean": 0.7497614816814631,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.7481396574360304,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.93760272423757,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.3997837603806935,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.9869214666719737,
+         "sd": 0.0
+        }
+       },
+       "rmse_outer_mm": {
+        "mean": 0.9950312395554362,
+        "sd": 0.0
+       },
+       "nll": {
+        "mean": 1.3396419629686769,
+        "sd": 0.0
+       },
+       "crps_mm": {
+        "mean": 0.5322123745638498,
+        "sd": 0.0
+       },
+       "ece": {
+        "mean": 0.02833333333333334,
+        "sd": 0.0
+       }
+      },
+      "conformal": {
+       "cov90": {
+        "outer_eye_dist": {
+         "mean": 0.74,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 0.92,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 1.0,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 0.96,
+         "sd": 0.0
+        }
+       },
+       "cov90_outer_mean": {
+        "mean": 0.895,
+        "sd": 0.0
+       },
+       "width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.8619787368059346,
+         "sd": 0.0
+        },
+        "nose_width": {
+         "mean": 3.065997659622768,
+         "sd": 0.0
+        },
+        "mouth_width": {
+         "mean": 3.801129758577832,
+         "sd": 0.0
+        },
+        "face_height": {
+         "mean": 6.89843814998415,
+         "sd": 0.0
+        },
+        "dental_arch_width": {
+         "mean": 3.5426608181026467,
+         "sd": 0.0
+        }
+       },
+       "width_outer_mm": {
+        "mean": 3.906886076247671,
+        "sd": 0.0
+       },
+       "joint_cov90_outer": {
+        "mean": 0.96,
+        "sd": 0.0
+       },
+       "joint_width_outer_mm": {
+        "mean": 5.2063942310245945,
+        "sd": 0.0
+       },
+       "tol2mm_pass_outer": {
+        "mean": 0.0,
+        "sd": 0.0
+       },
+       "tol2mm_pass_mean": {
+        "mean": 0.695,
+        "sd": 0.0
+       }
+      },
+      "conditional": {
+       "frontal_lt10": {
+        "n": {
+         "mean": 21.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.75,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.8571428571428571,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.9400926582210265,
+         "sd": 0.0
+        }
+       },
+       "angled_ge15": {
+        "n": {
+         "mean": 19.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.881578947368421,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.9078947368421053,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.8123696539118934,
+         "sd": 0.0
+        }
+       },
+       "unoccluded": {
+        "n": {
+         "mean": 50.0,
+         "sd": 0.0
+        },
+        "raw_cov": {
+         "mean": 0.835,
+         "sd": 0.0
+        },
+        "cf_cov": {
+         "mean": 0.895,
+         "sd": 0.0
+        },
+        "cf_w_mm": {
+         "mean": 3.906886076247671,
+         "sd": 0.0
+        }
+       }
+      },
+      "pdi_open": {
+       "hockey_mask": {
+        "mean": 0.036885847699913744,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.031808751931657595,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.26973144693097834,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.05050049613077545,
+        "sd": 0.0
+       }
+      },
+      "pdi_closed": {
+       "hockey_mask": {
+        "mean": 0.03883225176435471,
+        "sd": 0.0
+       },
+       "eyes": {
+        "mean": 0.031351543635893805,
+        "sd": 0.0
+       },
+       "teeth": {
+        "mean": 0.34303299360424744,
+        "sd": 0.0
+       },
+       "tongue": {
+        "mean": 0.06547932601892298,
+        "sd": 0.0
+       }
+      }
+     }
+    },
+    "fitted": {
+     "tau_ml": {
+      "mean": 0.40090668675006297,
+      "sd": 0.0
+     },
+     "tau_cov": {
+      "mean": 2.378414230005442,
+      "sd": 0.0
+     },
+     "reg_diag_s": [
+      0.9177977229958837,
+      0.2407280835416282,
+      0.24430275606359309,
+      0.30315717603985215,
+      0.2697790936752848,
+      0.3481365135226123,
+      0.3691708499988132,
+      0.44297156102775415
+     ],
+     "eb_global": {
+      "s": {
+       "mean": 0.4342276483804519,
+       "sd": 0.0
+      },
+      "rho": {
+       "mean": 0.4620962686460377,
+       "sd": 0.0
+      },
+      "ell_cm": {
+       "mean": 0.8170458093217574,
+       "sd": 0.0
+      }
+     },
+     "eb_reg": {
+      "s_reg": [
+       1.0452860061230251,
+       0.30153898632354337,
+       0.30506681324906876,
+       0.392150183271979,
+       0.32677663919427374,
+       0.3650606865168299,
+       0.41395970167416835,
+       0.44498095840019103
+      ],
+      "rho": {
+       "mean": 0.4988475862148854,
+       "sd": 0.0
+      },
+      "ell_cm": {
+       "mean": 0.7868169160764367,
+       "sd": 0.0
+      },
+      "nfev": {
+       "mean": 32.0,
+       "sd": 0.0
+      }
+     }
+    },
+    "timing": {
+     "lin_s": {
+      "mean": 10.33488083301927,
+      "sd": 0.0
+     },
+     "eb_s": {
+      "mean": 104.57014616698143,
+      "sd": 0.0
+     },
+     "eval_s": {
+      "mean": 25.87472362499102,
+      "sd": 0.0
+     }
+    }
+   },
+   "runs": [
+    {
+     "methods": {
+      "naive": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.88,
+         "mouth_width": 0.92,
+         "face_height": 0.9,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.905,
+        "joint_cov90_outer": 0.72,
+        "width_mm": {
+         "outer_eye_dist": 2.6049383666290136,
+         "nose_width": 2.664683606733099,
+         "mouth_width": 3.6464226244863287,
+         "face_height": 5.212198129237724,
+         "dental_arch_width": 4.5477600013123345
+        },
+        "width_outer_mm": 3.532060681771542,
+        "rmse_mm": {
+         "outer_eye_dist": 0.816830532155588,
+         "nose_width": 0.821874186742694,
+         "mouth_width": 1.1929618219833928,
+         "face_height": 1.6800584952836215,
+         "dental_arch_width": 1.03440753191908
+        },
+        "rmse_outer_mm": 1.1819944747523303,
+        "nll": 1.478857118403583,
+        "crps_mm": 0.6279915042550506,
+        "ece": 0.011666666666666678
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.94,
+         "nose_width": 0.92,
+         "mouth_width": 0.94,
+         "face_height": 0.88,
+         "dental_arch_width": 0.98
+        },
+        "cov90_outer_mean": 0.92,
+        "width_mm": {
+         "outer_eye_dist": 2.9334260075228378,
+         "nose_width": 3.1533752944107447,
+         "mouth_width": 3.9088526954214817,
+         "face_height": 5.072600699338934,
+         "dental_arch_width": 4.185226614351549
+        },
+        "width_outer_mm": 3.7670636741734995,
+        "joint_cov90_outer": 0.92,
+        "joint_width_outer_mm": 4.987739374835733,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.66
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.8809523809523809,
+         "cf_cov": 0.8809523809523809,
+         "cf_w_mm": 3.809975125838
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.9342105263157895,
+         "cf_cov": 0.9473684210526315,
+         "cf_w_mm": 3.6729364466986176
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.905,
+         "cf_cov": 0.92,
+         "cf_w_mm": 3.7670636741734995
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.06119236542492374,
+        "eyes": 0.04675734714880709,
+        "teeth": 0.30014577409445703,
+        "tongue": 0.07838968252690616
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.0638427785185297,
+        "eyes": 0.04473068601455151,
+        "teeth": 0.36566959174195246,
+        "tongue": 0.09886330711279648
+       }
+      },
+      "gnm_style": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.9,
+         "mouth_width": 0.9,
+         "face_height": 0.88,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.9,
+        "joint_cov90_outer": 0.7,
+        "width_mm": {
+         "outer_eye_dist": 2.6254771463367628,
+         "nose_width": 2.7725108698033107,
+         "mouth_width": 3.7167870558050753,
+         "face_height": 5.282450085150725,
+         "dental_arch_width": 4.607338701550809
+        },
+        "width_outer_mm": 3.5993062892739682,
+        "rmse_mm": {
+         "outer_eye_dist": 0.8232983115098782,
+         "nose_width": 0.7995142872272888,
+         "mouth_width": 1.193300388367365,
+         "face_height": 1.671595342193061,
+         "dental_arch_width": 1.0411944538466371
+        },
+        "rmse_outer_mm": 1.176354539470862,
+        "nll": 1.4687866102987777,
+        "crps_mm": 0.6265413939684013,
+        "ece": 0.013333333333333327
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.94,
+         "mouth_width": 0.9,
+         "face_height": 0.94,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.925,
+        "width_mm": {
+         "outer_eye_dist": 2.634472204791726,
+         "nose_width": 3.451089373670391,
+         "mouth_width": 3.7678670427287724,
+         "face_height": 5.793540037693613,
+         "dental_arch_width": 4.190621244006197
+        },
+        "width_outer_mm": 3.911742164721125,
+        "joint_cov90_outer": 0.88,
+        "joint_width_outer_mm": 4.480244901034278,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.695
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.8571428571428571,
+         "cf_cov": 0.8809523809523809,
+         "cf_w_mm": 3.95569437643685
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.9210526315789473,
+         "cf_cov": 0.9605263157894737,
+         "cf_w_mm": 3.8150170449134615
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.9,
+         "cf_cov": 0.925,
+         "cf_w_mm": 3.911742164721125
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.06363068178231641,
+        "eyes": 0.055545080169717716,
+        "teeth": 0.3028159722446444,
+        "tongue": 0.07973694061720606
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.0669490166879211,
+        "eyes": 0.0549350640735936,
+        "teeth": 0.36711193027043243,
+        "tongue": 0.10090452820623524
+       }
+      },
+      "temp_ml": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.72,
+         "nose_width": 0.86,
+         "mouth_width": 0.88,
+         "face_height": 0.74,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.8,
+        "joint_cov90_outer": 0.52,
+        "width_mm": {
+         "outer_eye_dist": 1.7187055927205355,
+         "nose_width": 1.8678341322621614,
+         "mouth_width": 2.8265795976511505,
+         "face_height": 3.755645957813934,
+         "dental_arch_width": 3.8699861619676112
+        },
+        "width_outer_mm": 2.5421913201119453,
+        "rmse_mm": {
+         "outer_eye_dist": 0.770394089795628,
+         "nose_width": 0.7428699811914625,
+         "mouth_width": 1.0883540171764616,
+         "face_height": 1.5786926721324133,
+         "dental_arch_width": 0.9728788818503341
+        },
+        "rmse_outer_mm": 1.0979694761577117,
+        "nll": 1.5082664352003412,
+        "crps_mm": 0.5863786078013667,
+        "ece": 0.09416666666666666
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.94,
+         "nose_width": 0.9,
+         "mouth_width": 0.92,
+         "face_height": 0.98,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.935,
+        "width_mm": {
+         "outer_eye_dist": 2.8994869276577493,
+         "nose_width": 2.547105014190605,
+         "mouth_width": 3.5368452766560416,
+         "face_height": 6.736571351010957,
+         "dental_arch_width": 3.828479056543449
+        },
+        "width_outer_mm": 3.930002142378838,
+        "joint_cov90_outer": 0.94,
+        "joint_width_outer_mm": 5.051486820450538,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.735
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.7261904761904762,
+         "cf_cov": 0.9404761904761905,
+         "cf_w_mm": 4.008919618041606
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.8289473684210527,
+         "cf_cov": 0.9210526315789473,
+         "cf_w_mm": 3.797838393375349
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.8,
+         "cf_cov": 0.935,
+         "cf_w_mm": 3.930002142378838
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.028432698959327696,
+        "eyes": 0.0177208398082523,
+        "teeth": 0.2627805205733871,
+        "tongue": 0.04301175740075785
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.029661872233222565,
+        "eyes": 0.01669419610081519,
+        "teeth": 0.336680623653911,
+        "tongue": 0.05630982664207261
+       }
+      },
+      "temp_cov": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.96,
+         "mouth_width": 0.94,
+         "face_height": 0.94,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.94,
+        "joint_cov90_outer": 0.82,
+        "width_mm": {
+         "outer_eye_dist": 3.901519536619995,
+         "nose_width": 4.151859219261339,
+         "mouth_width": 4.746030787513847,
+         "face_height": 7.368801277166356,
+         "dental_arch_width": 5.321388420812124
+        },
+        "width_outer_mm": 5.042052705140385,
+        "rmse_mm": {
+         "outer_eye_dist": 0.9898743922246224,
+         "nose_width": 0.9934076063900679,
+         "mouth_width": 1.3527975560065024,
+         "face_height": 1.9405694986406758,
+         "dental_arch_width": 1.3012479669318748
+        },
+        "rmse_outer_mm": 1.3750073810172256,
+        "nll": 1.671962732593347,
+        "crps_mm": 0.7437081616867007,
+        "ece": 0.06500000000000002
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.9,
+         "nose_width": 0.9,
+         "mouth_width": 0.9,
+         "face_height": 0.9,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.9,
+        "width_mm": {
+         "outer_eye_dist": 3.426696970542388,
+         "nose_width": 3.295615195803589,
+         "mouth_width": 4.1919730747064365,
+         "face_height": 5.995600986760637,
+         "dental_arch_width": 5.094880912095351
+        },
+        "width_outer_mm": 4.2274715569532635,
+        "joint_cov90_outer": 0.84,
+        "joint_width_outer_mm": 5.14591309601911,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.54
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.9404761904761905,
+         "cf_cov": 0.8690476190476191,
+         "cf_w_mm": 4.215417828438283
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.9342105263157895,
+         "cf_cov": 0.9210526315789473,
+         "cf_w_mm": 4.17040215355501
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.94,
+         "cf_cov": 0.9,
+         "cf_w_mm": 4.2274715569532635
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.12747468600646872,
+        "eyes": 0.11259110065449396,
+        "teeth": 0.36578075208496497,
+        "tongue": 0.14186875458407336
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.1341309120942962,
+        "eyes": 0.11140465766188429,
+        "teeth": 0.4140155294459223,
+        "tongue": 0.17068581463782254
+       }
+      },
+      "reg_diag_eb": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.7,
+         "nose_width": 0.86,
+         "mouth_width": 0.9,
+         "face_height": 0.68,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.785,
+        "joint_cov90_outer": 0.52,
+        "width_mm": {
+         "outer_eye_dist": 1.715329580893595,
+         "nose_width": 1.8191443795521625,
+         "mouth_width": 2.7136612676486096,
+         "face_height": 3.6863949700824343,
+         "dental_arch_width": 3.7420087926624075
+        },
+        "width_outer_mm": 2.4836325495442004,
+        "rmse_mm": {
+         "outer_eye_dist": 0.7788341716012884,
+         "nose_width": 0.7334254318240163,
+         "mouth_width": 1.0409796151280724,
+         "face_height": 1.596300723049936,
+         "dental_arch_width": 0.970014190774943
+        },
+        "rmse_outer_mm": 1.0927385424270128,
+        "nll": 1.5113072003838854,
+        "crps_mm": 0.5789172888650715,
+        "ece": 0.08583333333333332
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.9,
+         "mouth_width": 0.94,
+         "face_height": 0.94,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.925,
+        "width_mm": {
+         "outer_eye_dist": 2.6156888024847165,
+         "nose_width": 2.4207926313732226,
+         "mouth_width": 3.8798266688058334,
+         "face_height": 6.3483073100661365,
+         "dental_arch_width": 3.9271211068806156
+        },
+        "width_outer_mm": 3.816153853182477,
+        "joint_cov90_outer": 0.9,
+        "joint_width_outer_mm": 4.865294519198627,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.685
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.7023809523809523,
+         "cf_cov": 0.9166666666666666,
+         "cf_w_mm": 3.8749733234071817
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.8289473684210527,
+         "cf_cov": 0.9210526315789473,
+         "cf_w_mm": 3.703410522307925
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.785,
+         "cf_cov": 0.925,
+         "cf_w_mm": 3.816153853182477
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.02710313865725335,
+        "eyes": 0.02020803556054122,
+        "teeth": 0.2583412313436208,
+        "tongue": 0.03999423772780034
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.028537479536711506,
+        "eyes": 0.019557686882194385,
+        "teeth": 0.33473043962782173,
+        "tongue": 0.05339532455134975
+       }
+      },
+      "gls_eb_global": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.74,
+         "nose_width": 0.88,
+         "mouth_width": 0.9,
+         "face_height": 0.82,
+         "dental_arch_width": 1.0
+        },
+        "cov90_outer_mean": 0.835,
+        "joint_cov90_outer": 0.5,
+        "width_mm": {
+         "outer_eye_dist": 1.8273984058345603,
+         "nose_width": 2.048123361216559,
+         "mouth_width": 2.9060291527255213,
+         "face_height": 3.9269537582757126,
+         "dental_arch_width": 3.936345854716225
+        },
+        "width_outer_mm": 2.677126169513088,
+        "rmse_mm": {
+         "outer_eye_dist": 0.7439534922479911,
+         "nose_width": 0.7587275944245911,
+         "mouth_width": 0.9892146029486287,
+         "face_height": 1.42469095767127,
+         "dental_arch_width": 0.9750183351331486
+        },
+        "rmse_outer_mm": 1.017032966123321,
+        "nll": 1.3869938330976268,
+        "crps_mm": 0.5443376053869557,
+        "ece": 0.05416666666666665
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.88,
+         "nose_width": 0.9,
+         "mouth_width": 0.92,
+         "face_height": 1.0,
+         "dental_arch_width": 0.98
+        },
+        "cov90_outer_mean": 0.925,
+        "width_mm": {
+         "outer_eye_dist": 2.367852521685725,
+         "nose_width": 2.536487198961462,
+         "mouth_width": 3.690059670533277,
+         "face_height": 6.634428384462751,
+         "dental_arch_width": 3.463596007199225
+        },
+        "width_outer_mm": 3.8072069439108045,
+        "joint_cov90_outer": 0.96,
+        "joint_width_outer_mm": 5.456470771617558,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.715
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.7857142857142857,
+         "cf_cov": 0.9047619047619048,
+         "cf_w_mm": 3.8574895941475154
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.8552631578947368,
+         "cf_cov": 0.9210526315789473,
+         "cf_w_mm": 3.69782252115167
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.835,
+         "cf_cov": 0.925,
+         "cf_w_mm": 3.8072069439108045
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.03208490396928238,
+        "eyes": 0.02109400093186432,
+        "teeth": 0.2650888064252397,
+        "tongue": 0.04661251929457877
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.03366992022974958,
+        "eyes": 0.02011822010654499,
+        "teeth": 0.33955486700515597,
+        "tongue": 0.06046399563728877
+       }
+      },
+      "gls_eb_reg": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.74,
+         "nose_width": 0.86,
+         "mouth_width": 0.9,
+         "face_height": 0.82,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.83,
+        "joint_cov90_outer": 0.54,
+        "width_mm": {
+         "outer_eye_dist": 1.8440161434904447,
+         "nose_width": 1.9986311209570509,
+         "mouth_width": 2.806982327942639,
+         "face_height": 3.8535740370157066,
+         "dental_arch_width": 3.8791865439797077
+        },
+        "width_outer_mm": 2.62580090735146,
+        "rmse_mm": {
+         "outer_eye_dist": 0.7396049466400433,
+         "nose_width": 0.7465863442093859,
+         "mouth_width": 0.9352652706419623,
+         "face_height": 1.3757277122955627,
+         "dental_arch_width": 0.9780822370415504
+        },
+        "rmse_outer_mm": 0.9838387204340611,
+        "nll": 1.3551420069923006,
+        "crps_mm": 0.5259430892425628,
+        "ece": 0.04666666666666666
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.84,
+         "nose_width": 0.92,
+         "mouth_width": 0.92,
+         "face_height": 1.0,
+         "dental_arch_width": 0.94
+        },
+        "cov90_outer_mean": 0.92,
+        "width_mm": {
+         "outer_eye_dist": 2.051250351780895,
+         "nose_width": 3.0157298711428435,
+         "mouth_width": 3.5632029219702157,
+         "face_height": 7.402502410027186,
+         "dental_arch_width": 3.6548615571914507
+        },
+        "width_outer_mm": 4.008171388730285,
+        "joint_cov90_outer": 0.96,
+        "joint_width_outer_mm": 5.379660905418081,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.73
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.7380952380952381,
+         "cf_cov": 0.8809523809523809,
+         "cf_w_mm": 4.044118745826732
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.881578947368421,
+         "cf_cov": 0.9342105263157895,
+         "cf_w_mm": 3.9091930975747204
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.83,
+         "cf_cov": 0.92,
+         "cf_w_mm": 4.008171388730285
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.030857175090831444,
+        "eyes": 0.025209449087513186,
+        "teeth": 0.2621441418533061,
+        "tongue": 0.043842126103551184
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.032533110911945745,
+        "eyes": 0.024810147617429088,
+        "teeth": 0.3375162558656694,
+        "tongue": 0.05749418211768534
+       }
+      },
+      "sandwich_eb": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.86,
+         "nose_width": 0.86,
+         "mouth_width": 0.88,
+         "face_height": 0.8,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.85,
+        "joint_cov90_outer": 0.58,
+        "width_mm": {
+         "outer_eye_dist": 2.23638586250268,
+         "nose_width": 2.2624799095344805,
+         "mouth_width": 3.24049302352842,
+         "face_height": 4.485519274696936,
+         "dental_arch_width": 4.187803677134905
+        },
+        "width_outer_mm": 3.056219517565629,
+        "rmse_mm": {
+         "outer_eye_dist": 0.816830532155588,
+         "nose_width": 0.821874186742694,
+         "mouth_width": 1.1929618219833928,
+         "face_height": 1.6800584952836215,
+         "dental_arch_width": 1.03440753191908
+        },
+        "rmse_outer_mm": 1.1819944747523303,
+        "nll": 1.5111363166920406,
+        "crps_mm": 0.6317079335873602,
+        "ece": 0.06333333333333332
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.94,
+         "nose_width": 0.92,
+         "mouth_width": 0.94,
+         "face_height": 0.88,
+         "dental_arch_width": 0.98
+        },
+        "cov90_outer_mean": 0.92,
+        "width_mm": {
+         "outer_eye_dist": 2.9030268247633653,
+         "nose_width": 3.1490565958461474,
+         "mouth_width": 3.8820024676383778,
+         "face_height": 5.056490655129498,
+         "dental_arch_width": 4.453431441376955
+        },
+        "width_outer_mm": 3.7476441358443475,
+        "joint_cov90_outer": 0.9,
+        "joint_width_outer_mm": 5.0125694420683,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.675
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.8095238095238095,
+         "cf_cov": 0.8809523809523809,
+         "cf_w_mm": 3.796772660108702
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.881578947368421,
+         "cf_cov": 0.9473684210526315,
+         "cf_w_mm": 3.6458404457339744
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.85,
+         "cf_cov": 0.92,
+         "cf_w_mm": 3.7476441358443475
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.044341493960784274,
+        "eyes": 0.043143570810608656,
+        "teeth": 0.2803228796839779,
+        "tongue": 0.05966506704611015
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.04620793813810689,
+        "eyes": 0.04196749177606571,
+        "teeth": 0.3508827161629168,
+        "tongue": 0.07681738224947238
+       }
+      },
+      "oracle": {
+       "raw": {
+        "cov90": {
+         "outer_eye_dist": 0.76,
+         "nose_width": 0.86,
+         "mouth_width": 0.9,
+         "face_height": 0.82,
+         "dental_arch_width": 0.98
+        },
+        "cov90_outer_mean": 0.835,
+        "joint_cov90_outer": 0.54,
+        "width_mm": {
+         "outer_eye_dist": 2.0403467521742864,
+         "nose_width": 2.1651820286730494,
+         "mouth_width": 2.9744333141414363,
+         "face_height": 4.159647147025493,
+         "dental_arch_width": 4.032762631976646
+        },
+        "width_outer_mm": 2.834902310503567,
+        "rmse_mm": {
+         "outer_eye_dist": 0.7497614816814631,
+         "nose_width": 0.7481396574360304,
+         "mouth_width": 0.93760272423757,
+         "face_height": 1.3997837603806935,
+         "dental_arch_width": 0.9869214666719737
+        },
+        "rmse_outer_mm": 0.9950312395554362,
+        "nll": 1.3396419629686769,
+        "crps_mm": 0.5322123745638498,
+        "ece": 0.02833333333333334
+       },
+       "conformal": {
+        "cov90": {
+         "outer_eye_dist": 0.74,
+         "nose_width": 0.92,
+         "mouth_width": 0.92,
+         "face_height": 1.0,
+         "dental_arch_width": 0.96
+        },
+        "cov90_outer_mean": 0.895,
+        "width_mm": {
+         "outer_eye_dist": 1.8619787368059346,
+         "nose_width": 3.065997659622768,
+         "mouth_width": 3.801129758577832,
+         "face_height": 6.89843814998415,
+         "dental_arch_width": 3.5426608181026467
+        },
+        "width_outer_mm": 3.906886076247671,
+        "joint_cov90_outer": 0.96,
+        "joint_width_outer_mm": 5.2063942310245945,
+        "tol2mm_pass_outer": 0.0,
+        "tol2mm_pass_mean": 0.695
+       },
+       "conditional": {
+        "frontal_lt10": {
+         "n": 21,
+         "raw_cov": 0.75,
+         "cf_cov": 0.8571428571428571,
+         "cf_w_mm": 3.9400926582210265
+        },
+        "angled_ge15": {
+         "n": 19,
+         "raw_cov": 0.881578947368421,
+         "cf_cov": 0.9078947368421053,
+         "cf_w_mm": 3.8123696539118934
+        },
+        "unoccluded": {
+         "n": 50,
+         "raw_cov": 0.835,
+         "cf_cov": 0.895,
+         "cf_w_mm": 3.906886076247671
+        }
+       },
+       "pdi_open": {
+        "hockey_mask": 0.036885847699913744,
+        "eyes": 0.031808751931657595,
+        "teeth": 0.26973144693097834,
+        "tongue": 0.05050049613077545
+       },
+       "pdi_closed": {
+        "hockey_mask": 0.03883225176435471,
+        "eyes": 0.031351543635893805,
+        "teeth": 0.34303299360424744,
+        "tongue": 0.06547932601892298
+       }
+      }
+     },
+     "fitted": {
+      "tau_ml": 0.40090668675006297,
+      "tau_cov": 2.378414230005442,
+      "reg_diag_s": [
+       0.9177977229958837,
+       0.2407280835416282,
+       0.24430275606359309,
+       0.30315717603985215,
+       0.2697790936752848,
+       0.3481365135226123,
+       0.3691708499988132,
+       0.44297156102775415
+      ],
+      "eb_global": {
+       "s": 0.4342276483804519,
+       "rho": 0.4620962686460377,
+       "ell_cm": 0.8170458093217574
+      },
+      "eb_reg": {
+       "s_reg": [
+        1.0452860061230251,
+        0.30153898632354337,
+        0.30506681324906876,
+        0.392150183271979,
+        0.32677663919427374,
+        0.3650606865168299,
+        0.41395970167416835,
+        0.44498095840019103
+       ],
+       "rho": 0.4988475862148854,
+       "ell_cm": 0.7868169160764367,
+       "nfev": 32
+      }
+     },
+     "timing": {
+      "lin_s": 10.33488083301927,
+      "eb_s": 104.57014616698143,
+      "eval_s": 25.87472362499102
+     }
+    }
+   ]
+  }
+ }
+}

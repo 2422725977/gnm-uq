@@ -1,0 +1,5853 @@
+{
+ "config": {
+  "px_per_m": 1300.0,
+  "fa_factors": 30,
+  "noise": {
+   "sigma0": 1.5,
+   "sigma_logsd": 0.35,
+   "nugget": 0.3,
+   "ell": 0.02,
+   "region_sd": 0.6,
+   "kappa": 0.8,
+   "report_jitter": 0.15
+  }
+ },
+ "args": {
+  "seeds": 3,
+  "n_cal": [
+   100,
+   400,
+   2000
+  ],
+  "n_unlabeled": 500,
+  "n_test": 1000,
+  "n_landmarks": 729,
+  "tag": "gate"
+ },
+ "gnm_commit": "69a73d4",
+ "results": {
+  "100": {
+   "summary": {
+    "methods": {
+     "naive": {
+      "coef_cov90": {
+       "mean": 0.7271000000000001,
+       "sd": 0.0076393717019136885
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.22866666666666666,
+        "sd": 0.024006943440041124
+       },
+       "nose_width": {
+        "mean": 0.4096666666666667,
+        "sd": 0.018583146486355125
+       },
+       "mouth_width": {
+        "mean": 0.3133333333333333,
+        "sd": 0.016653327995729078
+       },
+       "face_height": {
+        "mean": 0.40199999999999997,
+        "sd": 0.01757839583124693
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6881323287344566,
+        "sd": 0.02430488217282922
+       },
+       "nose_width": {
+        "mean": 1.2900383883972475,
+        "sd": 0.022351575756989144
+       },
+       "mouth_width": {
+        "mean": 1.0431988740134768,
+        "sd": 0.01057994457980689
+       },
+       "face_height": {
+        "mean": 1.3703097437485123,
+        "sd": 0.10084386840236202
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.181224675769377,
+        "sd": 0.048867028656599996
+       },
+       "nose_width": {
+        "mean": 1.2055531910241355,
+        "sd": 0.0281625920539876
+       },
+       "mouth_width": {
+        "mean": 1.261423741807822,
+        "sd": 0.061438490780578066
+       },
+       "face_height": {
+        "mean": 1.276970953985406,
+        "sd": 0.06300899655175544
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9390000000000001,
+         "sd": 0.028354893757515612
+        },
+        "nose_width": {
+         "mean": 0.924,
+         "sd": 0.009539392014169465
+        },
+        "mouth_width": {
+         "mean": 0.9156666666666666,
+         "sd": 0.039106691669499885
+        },
+        "face_height": {
+         "mean": 0.9263333333333333,
+         "sd": 0.018929694486000865
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.49719445986604,
+         "sd": 0.4752435381832559
+        },
+        "nose_width": {
+         "mean": 4.356048041753571,
+         "sd": 0.21641708317841787
+        },
+        "mouth_width": {
+         "mean": 4.360883750977454,
+         "sd": 0.403720125577511
+        },
+        "face_height": {
+         "mean": 4.5277160359929995,
+         "sd": 0.12804527607737445
+        }
+       }
+      }
+     },
+     "gnm_style": {
+      "coef_cov90": {
+       "mean": 0.7228666666666667,
+       "sd": 0.006217180497084924
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.2293333333333333,
+        "sd": 0.01569500982265807
+       },
+       "nose_width": {
+        "mean": 0.37433333333333335,
+        "sd": 0.010016652800877822
+       },
+       "mouth_width": {
+        "mean": 0.2996666666666667,
+        "sd": 0.016165807537309534
+       },
+       "face_height": {
+        "mean": 0.38466666666666666,
+        "sd": 0.010016652800877822
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7630672564799778,
+        "sd": 0.011058600297128
+       },
+       "nose_width": {
+        "mean": 1.3830314658324132,
+        "sd": 0.025432667450286245
+       },
+       "mouth_width": {
+        "mean": 1.1393623443004068,
+        "sd": 0.013184093586407084
+       },
+       "face_height": {
+        "mean": 1.4555549782969532,
+        "sd": 0.0373913049333102
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.3135257169795933,
+        "sd": 0.04988977736751141
+       },
+       "nose_width": {
+        "mean": 1.4099754348851319,
+        "sd": 0.04688239104010399
+       },
+       "mouth_width": {
+        "mean": 1.4340880493747798,
+        "sd": 0.05697821807973508
+       },
+       "face_height": {
+        "mean": 1.423867759124063,
+        "sd": 0.1049052261095089
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9433333333333334,
+         "sd": 0.028431203515386597
+        },
+        "nose_width": {
+         "mean": 0.9426666666666667,
+         "sd": 0.0025166114784235852
+        },
+        "mouth_width": {
+         "mean": 0.9196666666666666,
+         "sd": 0.039425034347903
+        },
+        "face_height": {
+         "mean": 0.9443333333333334,
+         "sd": 0.02122105872319598
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 5.0586735082512035,
+         "sd": 0.5949808899919393
+        },
+        "nose_width": {
+         "mean": 5.402354525938423,
+         "sd": 0.10012796118589413
+        },
+        "mouth_width": {
+         "mean": 5.102035568224202,
+         "sd": 0.8855132542954782
+        },
+        "face_height": {
+         "mean": 5.437037325818021,
+         "sd": 0.28835878219406197
+        }
+       }
+      }
+     },
+     "temp_ml": {
+      "coef_cov90": {
+       "mean": 0.7371333333333333,
+       "sd": 0.006328770286029812
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.23433333333333337,
+        "sd": 0.02458319208998973
+       },
+       "nose_width": {
+        "mean": 0.4176666666666667,
+        "sd": 0.017097758137642863
+       },
+       "mouth_width": {
+        "mean": 0.32466666666666666,
+        "sd": 0.015307950004273391
+       },
+       "face_height": {
+        "mean": 0.4116666666666666,
+        "sd": 0.01800925687898678
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7061384195781207,
+        "sd": 0.02432308413422382
+       },
+       "nose_width": {
+        "mean": 1.322476244604509,
+        "sd": 0.02205603757383428
+       },
+       "mouth_width": {
+        "mean": 1.07219125822963,
+        "sd": 0.011352393068910565
+       },
+       "face_height": {
+        "mean": 1.4035633380205466,
+        "sd": 0.10200446934273434
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1790086709550636,
+        "sd": 0.04840287774256364
+       },
+       "nose_width": {
+        "mean": 1.2030179290257992,
+        "sd": 0.02825150983546692
+       },
+       "mouth_width": {
+        "mean": 1.2608729795150884,
+        "sd": 0.06136307573938189
+       },
+       "face_height": {
+        "mean": 1.2729011150101603,
+        "sd": 0.06167726437899586
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9386666666666666,
+         "sd": 0.029484459183327937
+        },
+        "nose_width": {
+         "mean": 0.9263333333333333,
+         "sd": 0.007094598884597594
+        },
+        "mouth_width": {
+         "mean": 0.915,
+         "sd": 0.041036569057366364
+        },
+        "face_height": {
+         "mean": 0.9279999999999999,
+         "sd": 0.017349351572897423
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.483653750310484,
+         "sd": 0.47956836518599577
+        },
+        "nose_width": {
+         "mean": 4.363053853575169,
+         "sd": 0.1947115936517701
+        },
+        "mouth_width": {
+         "mean": 4.349040692902023,
+         "sd": 0.419760152138076
+        },
+        "face_height": {
+         "mean": 4.531773880705472,
+         "sd": 0.14034904553372113
+        }
+       }
+      }
+     },
+     "temp_cov": {
+      "coef_cov90": {
+       "mean": 0.9160333333333334,
+       "sd": 0.006860272103446972
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.8443333333333335,
+        "sd": 0.0445009363197375
+       },
+       "nose_width": {
+        "mean": 0.9403333333333334,
+        "sd": 0.020108041509140855
+       },
+       "mouth_width": {
+        "mean": 0.927,
+        "sd": 0.021633307652783908
+       },
+       "face_height": {
+        "mean": 0.9336666666666668,
+        "sd": 0.013868429375143097
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 3.2003179079131825,
+        "sd": 0.4998340639202881
+       },
+       "nose_width": {
+        "mean": 4.830628605814357,
+        "sd": 0.5064146894128598
+       },
+       "mouth_width": {
+        "mean": 4.583022929052773,
+        "sd": 0.5370948679795989
+       },
+       "face_height": {
+        "mean": 4.97262373621399,
+        "sd": 0.7203544428865326
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1253302780985397,
+        "sd": 0.050187677231670606
+       },
+       "nose_width": {
+        "mean": 1.302671070660064,
+        "sd": 0.08355750154309555
+       },
+       "mouth_width": {
+        "mean": 1.267157578277888,
+        "sd": 0.05367854998812516
+       },
+       "face_height": {
+        "mean": 1.3503541587959997,
+        "sd": 0.13167050194318003
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.922,
+         "sd": 0.01552417469625998
+        },
+        "nose_width": {
+         "mean": 0.914,
+         "sd": 0.060224579699654196
+        },
+        "mouth_width": {
+         "mean": 0.914,
+         "sd": 0.041327956639543625
+        },
+        "face_height": {
+         "mean": 0.9569999999999999,
+         "sd": 0.01734935157289749
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.9785362306306453,
+         "sd": 0.12981798204994136
+        },
+        "nose_width": {
+         "mean": 4.689283304563074,
+         "sd": 1.0335961599104648
+        },
+        "mouth_width": {
+         "mean": 4.513281139106893,
+         "sd": 0.5401561178110038
+        },
+        "face_height": {
+         "mean": 5.5283839075872585,
+         "sd": 0.8634789642319095
+        }
+       }
+      }
+     },
+     "sandwich_lw": {
+      "coef_cov90": {
+       "mean": 0.8934333333333333,
+       "sd": 0.0012662279942148686
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.7789999999999999,
+        "sd": 0.03534119409414455
+       },
+       "nose_width": {
+        "mean": 0.8213333333333334,
+        "sd": 0.03557152419187757
+       },
+       "mouth_width": {
+        "mean": 0.7736666666666667,
+        "sd": 0.01715614564327704
+       },
+       "face_height": {
+        "mean": 0.815,
+        "sd": 0.027495454169735003
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 2.9593052419989774,
+        "sd": 0.1254282818206897
+       },
+       "nose_width": {
+        "mean": 3.2530668233166824,
+        "sd": 0.30801444077589424
+       },
+       "mouth_width": {
+        "mean": 3.061140098750115,
+        "sd": 0.04398967323801666
+       },
+       "face_height": {
+        "mean": 3.4162948968601796,
+        "sd": 0.2935263301586579
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.181224675769377,
+        "sd": 0.048867028656599996
+       },
+       "nose_width": {
+        "mean": 1.2055531910241355,
+        "sd": 0.0281625920539876
+       },
+       "mouth_width": {
+        "mean": 1.261423741807822,
+        "sd": 0.061438490780578066
+       },
+       "face_height": {
+        "mean": 1.276970953985406,
+        "sd": 0.06300899655175544
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9386666666666668,
+         "sd": 0.028536526301099284
+        },
+        "nose_width": {
+         "mean": 0.924,
+         "sd": 0.009539392014169465
+        },
+        "mouth_width": {
+         "mean": 0.9156666666666666,
+         "sd": 0.039106691669499885
+        },
+        "face_height": {
+         "mean": 0.926,
+         "sd": 0.017349351572897423
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.492571703454618,
+         "sd": 0.4749763764983421
+        },
+        "nose_width": {
+         "mean": 4.358235746623827,
+         "sd": 0.21574136531848692
+        },
+        "mouth_width": {
+         "mean": 4.363452950772121,
+         "sd": 0.4034205883973266
+        },
+        "face_height": {
+         "mean": 4.500325396779879,
+         "sd": 0.11673775841586671
+        }
+       }
+      }
+     },
+     "gls_lw": {
+      "coef_cov90": {
+       "mean": 0.7970333333333333,
+       "sd": 0.0029569128044860254
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.36199999999999993,
+        "sd": 0.0020000000000000018
+       },
+       "nose_width": {
+        "mean": 0.47266666666666673,
+        "sd": 0.028536526301099315
+       },
+       "mouth_width": {
+        "mean": 0.393,
+        "sd": 0.01100000000000001
+       },
+       "face_height": {
+        "mean": 0.4716666666666667,
+        "sd": 0.00493288286231622
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.0983804460476787,
+        "sd": 0.028638706260602637
+       },
+       "nose_width": {
+        "mean": 1.6427331350224144,
+        "sd": 0.03327272324800825
+       },
+       "mouth_width": {
+        "mean": 1.4208464300344967,
+        "sd": 0.051106067877833804
+       },
+       "face_height": {
+        "mean": 1.7313821125748188,
+        "sd": 0.07751842364673252
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1499687609202789,
+        "sd": 0.009644883333661303
+       },
+       "nose_width": {
+        "mean": 1.2935139107597553,
+        "sd": 0.03631373724320775
+       },
+       "mouth_width": {
+        "mean": 1.3252363707233126,
+        "sd": 0.04176351919646402
+       },
+       "face_height": {
+        "mean": 1.3400276566237626,
+        "sd": 0.050816103028912936
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9283333333333333,
+         "sd": 0.010692676621563575
+        },
+        "nose_width": {
+         "mean": 0.9289999999999999,
+         "sd": 0.008000000000000007
+        },
+        "mouth_width": {
+         "mean": 0.9366666666666666,
+         "sd": 0.033827996294982225
+        },
+        "face_height": {
+         "mean": 0.9393333333333332,
+         "sd": 0.035529330606322025
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.129793153708036,
+         "sd": 0.06959285524392002
+        },
+        "nose_width": {
+         "mean": 4.708996438664426,
+         "sd": 0.3184020026961528
+        },
+        "mouth_width": {
+         "mean": 4.981085675022615,
+         "sd": 0.8536304097640274
+        },
+        "face_height": {
+         "mean": 5.043468116488811,
+         "sd": 0.38312877518804894
+        }
+       }
+      }
+     },
+     "gls_fa": {
+      "coef_cov90": {
+       "mean": 0.7189000000000001,
+       "sd": 0.0007937253933193527
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.25933333333333336,
+        "sd": 0.018583146486355156
+       },
+       "nose_width": {
+        "mean": 0.36433333333333334,
+        "sd": 0.023288051299611444
+       },
+       "mouth_width": {
+        "mean": 0.2793333333333333,
+        "sd": 0.015502687938977966
+       },
+       "face_height": {
+        "mean": 0.39766666666666667,
+        "sd": 0.03962743157628733
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6985265436273055,
+        "sd": 0.018816946722695363
+       },
+       "nose_width": {
+        "mean": 1.1274046868481673,
+        "sd": 0.014431265641992961
+       },
+       "mouth_width": {
+        "mean": 0.9047713910732588,
+        "sd": 0.016110444662572845
+       },
+       "face_height": {
+        "mean": 1.3410669929194523,
+        "sd": 0.10653820058935314
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.0349533807914844,
+        "sd": 0.02630359390595803
+       },
+       "nose_width": {
+        "mean": 1.1557617760628445,
+        "sd": 0.05236108031566703
+       },
+       "mouth_width": {
+        "mean": 1.2280341907368826,
+        "sd": 0.054406352538752645
+       },
+       "face_height": {
+        "mean": 1.258340604017059,
+        "sd": 0.04013953179017153
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9343333333333333,
+         "sd": 0.018823743871327285
+        },
+        "nose_width": {
+         "mean": 0.9250000000000002,
+         "sd": 0.010148891565092228
+        },
+        "mouth_width": {
+         "mean": 0.9050000000000001,
+         "sd": 0.023515952032609713
+        },
+        "face_height": {
+         "mean": 0.9010000000000001,
+         "sd": 0.04355456348076511
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.8396558033228962,
+         "sd": 0.18820320960029074
+        },
+        "nose_width": {
+         "mean": 4.153368054146409,
+         "sd": 0.08495914327469573
+        },
+        "mouth_width": {
+         "mean": 4.026549630367716,
+         "sd": 0.14708424481992957
+        },
+        "face_height": {
+         "mean": 4.213835439401232,
+         "sd": 0.667475418257644
+        }
+       }
+      }
+     },
+     "gls_eb": {
+      "coef_cov90": {
+       "mean": 0.8624666666666667,
+       "sd": 0.0030892285984260416
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.5346666666666667,
+        "sd": 0.004932882862316252
+       },
+       "nose_width": {
+        "mean": 0.8576666666666667,
+        "sd": 0.008962886439832509
+       },
+       "mouth_width": {
+        "mean": 0.7610000000000001,
+        "sd": 0.043278170016764844
+       },
+       "face_height": {
+        "mean": 0.7593333333333333,
+        "sd": 0.03955165398985656
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.0095308551725874,
+        "sd": 0.05505571242030562
+       },
+       "nose_width": {
+        "mean": 1.6819414865741784,
+        "sd": 0.039793932071874025
+       },
+       "mouth_width": {
+        "mean": 1.5618270720642027,
+        "sd": 0.0827198678852604
+       },
+       "face_height": {
+        "mean": 1.9147316229291087,
+        "sd": 0.16609617644725075
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6939412305464018,
+        "sd": 0.020146594301171453
+       },
+       "nose_width": {
+        "mean": 0.5744563769230883,
+        "sd": 0.005376429236175287
+       },
+       "mouth_width": {
+        "mean": 0.6596160127869308,
+        "sd": 0.05929491253686971
+       },
+       "face_height": {
+        "mean": 0.8152978425674715,
+        "sd": 0.005548514923281154
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.931,
+         "sd": 0.00866025403784433
+        },
+        "nose_width": {
+         "mean": 0.9203333333333333,
+         "sd": 0.032347076117221665
+        },
+        "mouth_width": {
+         "mean": 0.9133333333333334,
+         "sd": 0.04101625693957618
+        },
+        "face_height": {
+         "mean": 0.9353333333333333,
+         "sd": 0.04315476026272572
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.520130454914876,
+         "sd": 0.06812808673764532
+        },
+        "nose_width": {
+         "mean": 2.0033703910949883,
+         "sd": 0.2117731906497494
+        },
+        "mouth_width": {
+         "mean": 2.2846513211226793,
+         "sd": 0.4786036728094992
+        },
+        "face_height": {
+         "mean": 3.098857485186466,
+         "sd": 0.4543476696038852
+        }
+       }
+      }
+     },
+     "oracle": {
+      "coef_cov90": {
+       "mean": 0.9020666666666667,
+       "sd": 0.0013796134724383409
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.895,
+        "sd": 0.0036055512754639926
+       },
+       "nose_width": {
+        "mean": 0.8996666666666666,
+        "sd": 0.011015141094572214
+       },
+       "mouth_width": {
+        "mean": 0.892,
+        "sd": 0.014000000000000014
+       },
+       "face_height": {
+        "mean": 0.8986666666666667,
+        "sd": 0.010214368964029717
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.4013168779087206,
+        "sd": 0.05036044692900883
+       },
+       "nose_width": {
+        "mean": 1.650167667066766,
+        "sd": 0.016609604047778746
+       },
+       "mouth_width": {
+        "mean": 1.5998285749180772,
+        "sd": 0.12838538907999472
+       },
+       "face_height": {
+        "mean": 2.122109374868774,
+        "sd": 0.05904560432857543
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.42619427367807283,
+        "sd": 0.02531121312682707
+       },
+       "nose_width": {
+        "mean": 0.5073180292833418,
+        "sd": 0.011036028716553556
+       },
+       "mouth_width": {
+        "mean": 0.495876319639748,
+        "sd": 0.026077189969315257
+       },
+       "face_height": {
+        "mean": 0.64123630455316,
+        "sd": 0.024950689268314945
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9073333333333333,
+         "sd": 0.05124776417887254
+        },
+        "nose_width": {
+         "mean": 0.9136666666666667,
+         "sd": 0.0486860691916418
+        },
+        "mouth_width": {
+         "mean": 0.9193333333333333,
+         "sd": 0.028571547618799566
+        },
+        "face_height": {
+         "mean": 0.9256666666666667,
+         "sd": 0.030664855018951775
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.4505257564782383,
+         "sd": 0.1535866184931427
+        },
+        "nose_width": {
+         "mean": 1.7757662949327644,
+         "sd": 0.27926414429145135
+        },
+        "mouth_width": {
+         "mean": 1.7718848196078307,
+         "sd": 0.2833092331958635
+        },
+        "face_height": {
+         "mean": 2.306320515848839,
+         "sd": 0.33230325664265103
+        }
+       }
+      }
+     }
+    },
+    "timing": {
+     "temp_ml_s": {
+      "mean": 0.6463923749979585,
+      "sd": 0.013478280446066434
+     },
+     "ledoit_wolf_s": {
+      "mean": 0.38076880533481017,
+      "sd": 0.005978685463130671
+     },
+     "factor_analysis_s": {
+      "mean": 0.0095795836726514,
+      "sd": 0.0006002448287075112
+     },
+     "eb_s": {
+      "mean": 13.1185086943442,
+      "sd": 2.3381372684833828
+     }
+    },
+    "fitted": {
+     "tau_ml": {
+      "mean": 1.0357296645014884,
+      "sd": 0.0010811643486542148
+     },
+     "tau_cov": {
+      "mean": 8.379994431608923,
+      "sd": 1.6639515178309159
+     },
+     "eb": {
+      "s": {
+       "mean": 1.2875229235664625,
+       "sd": 0.006939817974689891
+      },
+      "rho": {
+       "mean": 0.6639524883000204,
+       "sd": 0.002292359551014132
+      },
+      "ell_m": {
+       "mean": 0.018488630323167082,
+       "sd": 0.00015390761459536424
+      },
+      "nll_evals": {
+       "mean": 212.0,
+       "sd": 33.71943060017473
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7185,
+       "meas_cov90": {
+        "outer_eye_dist": 0.228,
+        "nose_width": 0.415,
+        "mouth_width": 0.308,
+        "face_height": 0.415
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7104876119329322,
+        "nose_width": 1.3048137239014976,
+        "mouth_width": 1.0318441187190461,
+        "face_height": 1.431205613792158
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2213059499318284,
+        "nose_width": 1.2180052344004855,
+        "mouth_width": 1.2839276676813483,
+        "face_height": 1.2738731874967646
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.929,
+         "nose_width": 0.933,
+         "mouth_width": 0.919,
+         "face_height": 0.918
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.361222225273197,
+         "nose_width": 4.5467754510411105,
+         "mouth_width": 4.339182870485957,
+         "face_height": 4.423257480639641
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7234,
+       "meas_cov90": {
+        "outer_eye_dist": 0.224,
+        "nose_width": 0.375,
+        "mouth_width": 0.317,
+        "face_height": 0.396
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7713492139023905,
+        "nose_width": 1.3996404816230372,
+        "mouth_width": 1.1347843784565752,
+        "face_height": 1.4701538647901033
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.362382226331996,
+        "nose_width": 1.4637489608409218,
+        "mouth_width": 1.3691260831493335,
+        "face_height": 1.3844722344424318
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.935,
+         "nose_width": 0.943,
+         "mouth_width": 0.913,
+         "face_height": 0.938
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.965725879238489,
+         "nose_width": 5.516637186931742,
+         "mouth_width": 4.632056956007668,
+         "face_height": 5.145098702154057
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7302,
+       "meas_cov90": {
+        "outer_eye_dist": 0.232,
+        "nose_width": 0.426,
+        "mouth_width": 0.319,
+        "face_height": 0.424
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7282713820473514,
+        "nose_width": 1.3361460041327797,
+        "mouth_width": 1.0599323602027835,
+        "face_height": 1.4645139517209131
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.218445779217971,
+        "nose_width": 1.214621313699887,
+        "mouth_width": 1.283564882394353,
+        "face_height": 1.2699000873181665
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.928,
+         "nose_width": 0.934,
+         "mouth_width": 0.917,
+         "face_height": 0.919
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.350089283259012,
+         "nose_width": 4.5441030186831695,
+         "mouth_width": 4.317869653619577,
+         "face_height": 4.411222271252543
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9238,
+       "meas_cov90": {
+        "outer_eye_dist": 0.889,
+        "nose_width": 0.946,
+        "mouth_width": 0.945,
+        "face_height": 0.949
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.6874765267335734,
+        "nose_width": 5.32521989895984,
+        "mouth_width": 5.1259201935756975,
+        "face_height": 5.659795837401778
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.170771444465433,
+        "nose_width": 1.3984168279654046,
+        "mouth_width": 1.3270229946620993,
+        "face_height": 1.4739527454597523
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.921,
+         "nose_width": 0.908,
+         "mouth_width": 0.908,
+         "face_height": 0.953
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.109657646424055,
+         "nose_width": 4.757447392454335,
+         "mouth_width": 4.636629853772366,
+         "face_height": 5.760643667053548
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8923,
+       "meas_cov90": {
+        "outer_eye_dist": 0.752,
+        "nose_width": 0.862,
+        "mouth_width": 0.758,
+        "face_height": 0.785
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.855477649375388,
+        "nose_width": 3.603918875306397,
+        "mouth_width": 3.067855181160127,
+        "face_height": 3.11070173170581
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2213059499318284,
+        "nose_width": 1.2180052344004855,
+        "mouth_width": 1.2839276676813483,
+        "face_height": 1.2738731874967646
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.928,
+         "nose_width": 0.933,
+         "mouth_width": 0.919,
+         "face_height": 0.917
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.352347271667381,
+         "nose_width": 4.549307747024801,
+         "mouth_width": 4.3425082028151385,
+         "face_height": 4.366829818165199
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7996,
+       "meas_cov90": {
+        "outer_eye_dist": 0.36,
+        "nose_width": 0.462,
+        "mouth_width": 0.382,
+        "face_height": 0.466
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.072653479414963,
+        "nose_width": 1.6700341410380544,
+        "mouth_width": 1.383851991847756,
+        "face_height": 1.6769995094165335
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1521116635630515,
+        "nose_width": 1.3353068665469314,
+        "mouth_width": 1.2954972045142519,
+        "face_height": 1.3136296199424835
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.94,
+         "nose_width": 0.937,
+         "mouth_width": 0.924,
+         "face_height": 0.953
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.205489566826043,
+         "nose_width": 4.981593531835287,
+         "mouth_width": 4.59838462797965,
+         "face_height": 5.145472230798836
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7198,
+       "meas_cov90": {
+        "outer_eye_dist": 0.244,
+        "nose_width": 0.354,
+        "mouth_width": 0.264,
+        "face_height": 0.394
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7088033123142078,
+        "nose_width": 1.1386244510829127,
+        "mouth_width": 0.8886014372477913,
+        "face_height": 1.3132372663344596
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0632695880047578,
+        "nose_width": 1.17876047104362,
+        "mouth_width": 1.281221011921532,
+        "face_height": 1.2721151678210596
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.925,
+         "nose_width": 0.927,
+         "mouth_width": 0.904,
+         "face_height": 0.948
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.866554751690834,
+         "nose_width": 4.248304312059361,
+         "mouth_width": 4.042503130753504,
+         "face_height": 4.8906654334996436
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8597,
+       "meas_cov90": {
+        "outer_eye_dist": 0.529,
+        "nose_width": 0.853,
+        "mouth_width": 0.794,
+        "face_height": 0.791
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0503383200912297,
+        "nose_width": 1.6787845064225,
+        "mouth_width": 1.6387933104644399,
+        "face_height": 2.0869989783456253
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.7048077693141265,
+        "nose_width": 0.5750345544111917,
+        "mouth_width": 0.6599261260095615,
+        "face_height": 0.8102994304103852
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.941,
+         "nose_width": 0.946,
+         "mouth_width": 0.883,
+         "face_height": 0.97
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.587455893670212,
+         "nose_width": 2.184046852430952,
+         "mouth_width": 2.085484202380622,
+         "face_height": 3.5196778215586075
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.9031,
+       "meas_cov90": {
+        "outer_eye_dist": 0.894,
+        "nose_width": 0.889,
+        "mouth_width": 0.902,
+        "face_height": 0.887
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.44616259360768,
+        "nose_width": 1.6317533526858223,
+        "mouth_width": 1.7332831496547036,
+        "face_height": 2.187550055831838
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.435619578612025,
+        "nose_width": 0.518408178584801,
+        "mouth_width": 0.5168466017061446,
+        "face_height": 0.6690240299742078
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.867,
+         "nose_width": 0.955,
+         "mouth_width": 0.907,
+         "face_height": 0.952
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.3233728352902672,
+         "nose_width": 2.056229259023175,
+         "mouth_width": 1.7580514936985372,
+         "face_height": 2.6660615823986853
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6427872499916703,
+      "ledoit_wolf_s": 0.3738654999760911,
+      "factor_analysis_s": 0.010209333995589986,
+      "eb_s": 10.531096958002308
+     },
+     "fitted": {
+      "tau_ml": 1.034483155364403,
+      "tau_cov": 10.01935085234174,
+      "eb": {
+       "s": 1.283482691569794,
+       "rho": 0.662253380482636,
+       "ell_m": 0.018361842479730047,
+       "nll_evals": 175
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7331,
+       "meas_cov90": {
+        "outer_eye_dist": 0.205,
+        "nose_width": 0.425,
+        "mouth_width": 0.332,
+        "face_height": 0.409
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6916485049601439,
+        "nose_width": 1.3009772051517878,
+        "mouth_width": 1.0449727434354559,
+        "face_height": 1.425816771079502
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.195580333341221,
+        "nose_width": 1.1733109906577908,
+        "mouth_width": 1.1919062818800925,
+        "face_height": 1.341471696046965
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.917,
+         "nose_width": 0.925,
+         "mouth_width": 0.953,
+         "face_height": 0.913
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.1047567678847345,
+         "nose_width": 4.400518686971706,
+         "mouth_width": 4.775016652577204,
+         "face_height": 4.4893257772227955
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7288,
+       "meas_cov90": {
+        "outer_eye_dist": 0.217,
+        "nose_width": 0.384,
+        "mouth_width": 0.285,
+        "face_height": 0.377
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7673434938448649,
+        "nose_width": 1.3957013713850845,
+        "mouth_width": 1.1542251888107398,
+        "face_height": 1.4834445115840296
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.3155317394110373,
+        "nose_width": 1.3884983409681608,
+        "mouth_width": 1.4755953575223566,
+        "face_height": 1.5427678447309263
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.92,
+         "nose_width": 0.94,
+         "mouth_width": 0.962,
+         "face_height": 0.927
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.515636667085175,
+         "nose_width": 5.36038598880549,
+         "mouth_width": 6.12345592762146,
+         "face_height": 5.444335561796619
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7426,
+       "meas_cov90": {
+        "outer_eye_dist": 0.211,
+        "nose_width": 0.429,
+        "mouth_width": 0.342,
+        "face_height": 0.42
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7100456286385612,
+        "nose_width": 1.3342510948031598,
+        "mouth_width": 1.0742999619431637,
+        "face_height": 1.4603730744656171
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.193588432272861,
+        "nose_width": 1.1708122804309833,
+        "mouth_width": 1.1913958383234335,
+        "face_height": 1.3360241110835915
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.916,
+         "nose_width": 0.925,
+         "mouth_width": 0.955,
+         "face_height": 0.917
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.085026253874426,
+         "nose_width": 4.387978413775386,
+         "mouth_width": 4.783517439540804,
+         "face_height": 4.49825023620137
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9108,
+       "meas_cov90": {
+        "outer_eye_dist": 0.844,
+        "nose_width": 0.957,
+        "mouth_width": 0.933,
+        "face_height": 0.93
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.224771155362835,
+        "nose_width": 4.853500365143278,
+        "mouth_width": 4.571223709153762,
+        "face_height": 5.034939645332335
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1337565767064153,
+        "nose_width": 1.2651141278662748,
+        "mouth_width": 1.2511347827270045,
+        "face_height": 1.365233826809535
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.907,
+         "nose_width": 0.977,
+         "mouth_width": 0.876,
+         "face_height": 0.976
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.8500621759483202,
+         "nose_width": 5.6871102995463225,
+         "mouth_width": 3.9221188663771787,
+         "face_height": 6.251978670085427
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8932,
+       "meas_cov90": {
+        "outer_eye_dist": 0.766,
+        "nose_width": 0.796,
+        "mouth_width": 0.792,
+        "face_height": 0.821
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.9237711844892913,
+        "nose_width": 3.0271430356145794,
+        "mouth_width": 3.0141789785319415,
+        "face_height": 3.6960454851032356
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.195580333341221,
+        "nose_width": 1.1733109906577908,
+        "mouth_width": 1.1919062818800925,
+        "face_height": 1.341471696046965
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.917,
+         "nose_width": 0.925,
+         "mouth_width": 0.953,
+         "face_height": 0.915
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.1034939915634965,
+         "nose_width": 4.401130070798321,
+         "mouth_width": 4.776937929134904,
+         "face_height": 4.550889796216434
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7938,
+       "meas_cov90": {
+        "outer_eye_dist": 0.362,
+        "nose_width": 0.505,
+        "mouth_width": 0.393,
+        "face_height": 0.474
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.1292374806308219,
+        "nose_width": 1.6524934289945996,
+        "mouth_width": 1.4791605906398582,
+        "face_height": 1.8201445547960726
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1583619675809667,
+        "nose_width": 1.2696680011417332,
+        "mouth_width": 1.372982663373748,
+        "face_height": 1.3986098664737647
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.919,
+         "nose_width": 0.929,
+         "mouth_width": 0.975,
+         "face_height": 0.899
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.115305282801634,
+         "nose_width": 4.786351710011225,
+         "mouth_width": 5.959099918260512,
+         "face_height": 4.619660441249837
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7186,
+       "meas_cov90": {
+        "outer_eye_dist": 0.254,
+        "nose_width": 0.391,
+        "mouth_width": 0.295,
+        "face_height": 0.439
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7099673179772767,
+        "nose_width": 1.1324648139115454,
+        "mouth_width": 0.9208216597061688,
+        "face_height": 1.458758144079027
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0303096536310883,
+        "nose_width": 1.0958374582192427,
+        "mouth_width": 1.1724852498303824,
+        "face_height": 1.2131273771646556
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.922,
+         "nose_width": 0.934,
+         "mouth_width": 0.929,
+         "face_height": 0.862
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.6394503840223784,
+         "nose_width": 4.127309881427262,
+         "mouth_width": 4.165006788281278,
+         "face_height": 3.5561254325338725
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8658,
+       "meas_cov90": {
+        "outer_eye_dist": 0.537,
+        "nose_width": 0.852,
+        "mouth_width": 0.777,
+        "face_height": 0.772
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0313431691327584,
+        "nose_width": 1.6438200756805903,
+        "mouth_width": 1.4743569632357825,
+        "face_height": 1.901611016131105
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.7063215518545687,
+        "nose_width": 0.5688142260249244,
+        "mouth_width": 0.6001666518530511,
+        "face_height": 0.8143260365767769
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.926,
+         "nose_width": 0.931,
+         "mouth_width": 0.897,
+         "face_height": 0.949
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.5217083396017426,
+         "nose_width": 2.0557377893184787,
+         "mouth_width": 1.9377924768896906,
+         "face_height": 3.159767217203475
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.9005,
+       "meas_cov90": {
+        "outer_eye_dist": 0.892,
+        "nose_width": 0.911,
+        "mouth_width": 0.898,
+        "face_height": 0.906
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.4109536668519869,
+        "nose_width": 1.6640184990987634,
+        "mouth_width": 1.4771976607387844,
+        "face_height": 2.1059577201179955
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.4454405491947979,
+        "nose_width": 0.4963369293212195,
+        "mouth_width": 0.46667740589131185,
+        "face_height": 0.6339317234352946
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.89,
+         "nose_width": 0.926,
+         "mouth_width": 0.899,
+         "face_height": 0.892
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.407037048342229,
+         "nose_width": 1.7733530142147143,
+         "mouth_width": 1.4957456560286582,
+         "face_height": 2.010841902607609
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6350832500029355,
+      "ledoit_wolf_s": 0.3842748750175815,
+      "factor_analysis_s": 0.009515417012153193,
+      "eb_s": 13.744486125011463
+     },
+     "fitted": {
+      "tau_ml": 1.0364127319212662,
+      "tau_cov": 8.428139675663616,
+      "eb": {
+       "s": 1.2835498377843082,
+       "rho": 0.6630442917202178,
+       "ell_m": 0.018444176269022002,
+       "nll_evals": 220
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7297,
+       "meas_cov90": {
+        "outer_eye_dist": 0.253,
+        "nose_width": 0.389,
+        "mouth_width": 0.3,
+        "face_height": 0.382
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.662260869310294,
+        "nose_width": 1.2643242361384566,
+        "mouth_width": 1.052779759885928,
+        "face_height": 1.2539068463738765
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.126787744035082,
+        "nose_width": 1.22534334801413,
+        "mouth_width": 1.308437275862025,
+        "face_height": 1.2155679784124882
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.971,
+         "nose_width": 0.914,
+         "mouth_width": 0.875,
+         "face_height": 0.948
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 5.025604386440186,
+         "nose_width": 4.120849987247896,
+         "mouth_width": 3.968451729869201,
+         "face_height": 4.670564850116563
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7164,
+       "meas_cov90": {
+        "outer_eye_dist": 0.247,
+        "nose_width": 0.364,
+        "mouth_width": 0.297,
+        "face_height": 0.381
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.750509061692678,
+        "nose_width": 1.3537525444891176,
+        "mouth_width": 1.1290774656339053,
+        "face_height": 1.4130665585167266
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2626631851957464,
+        "nose_width": 1.377679002846313,
+        "mouth_width": 1.4575427074526495,
+        "face_height": 1.3443631981988309
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.975,
+         "nose_width": 0.945,
+         "mouth_width": 0.884,
+         "face_height": 0.968
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 5.694657978429947,
+         "nose_width": 5.330040402078035,
+         "mouth_width": 4.550593821043475,
+         "face_height": 5.721677713503388
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7386,
+       "meas_cov90": {
+        "outer_eye_dist": 0.26,
+        "nose_width": 0.398,
+        "mouth_width": 0.313,
+        "face_height": 0.391
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6800982480484495,
+        "nose_width": 1.2970316348775872,
+        "mouth_width": 1.0823414525429427,
+        "face_height": 1.2858029878751094
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1249918013743585,
+        "nose_width": 1.2236201929465276,
+        "mouth_width": 1.3076582178274783,
+        "face_height": 1.2127791466287228
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.972,
+         "nose_width": 0.92,
+         "mouth_width": 0.873,
+         "face_height": 0.948
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 5.015845713798016,
+         "nose_width": 4.15708012826695,
+         "mouth_width": 3.945734985545688,
+         "face_height": 4.685849134662504
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9135,
+       "meas_cov90": {
+        "outer_eye_dist": 0.8,
+        "nose_width": 0.918,
+        "mouth_width": 0.903,
+        "face_height": 0.922
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.6887060416431394,
+        "nose_width": 4.313165553339955,
+        "mouth_width": 4.051924884428858,
+        "face_height": 4.223135725907856
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.071462813123771,
+        "nose_width": 1.244482256148513,
+        "mouth_width": 1.2233149574445608,
+        "face_height": 1.211875904118712
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.938,
+         "nose_width": 0.857,
+         "mouth_width": 0.958,
+         "face_height": 0.942
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.9758888695195598,
+         "nose_width": 3.6232922216885637,
+         "mouth_width": 4.981094697171134,
+         "face_height": 4.572529385622801
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8948,
+       "meas_cov90": {
+        "outer_eye_dist": 0.819,
+        "nose_width": 0.806,
+        "mouth_width": 0.771,
+        "face_height": 0.839
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.0986668921322513,
+        "nose_width": 3.12813855902907,
+        "mouth_width": 3.1013861365582764,
+        "face_height": 3.442137473771494
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.126787744035082,
+        "nose_width": 1.22534334801413,
+        "mouth_width": 1.308437275862025,
+        "face_height": 1.2155679784124882
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.971,
+         "nose_width": 0.914,
+         "mouth_width": 0.875,
+         "face_height": 0.946
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 5.0218738471329765,
+         "nose_width": 4.124269422048359,
+         "mouth_width": 3.9709127203663224,
+         "face_height": 4.583256575958007
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7977,
+       "meas_cov90": {
+        "outer_eye_dist": 0.364,
+        "nose_width": 0.451,
+        "mouth_width": 0.404,
+        "face_height": 0.475
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0932503780972518,
+        "nose_width": 1.6056718350345887,
+        "mouth_width": 1.3995267076158757,
+        "face_height": 1.69700227351185
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1394326516168187,
+        "nose_width": 1.2755668645906018,
+        "mouth_width": 1.3072292442819375,
+        "face_height": 1.3078434834550396
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.926,
+         "nose_width": 0.921,
+         "mouth_width": 0.911,
+         "face_height": 0.966
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.068584611496431,
+         "nose_width": 4.359044074146765,
+         "mouth_width": 4.385772478827684,
+         "face_height": 5.365271677417762
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7183,
+       "meas_cov90": {
+        "outer_eye_dist": 0.28,
+        "nose_width": 0.348,
+        "mouth_width": 0.279,
+        "face_height": 0.36
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6768090005904319,
+        "nose_width": 1.1111247955500434,
+        "mouth_width": 0.9048910762658158,
+        "face_height": 1.2512055683448708
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0112809007386072,
+        "nose_width": 1.1926873989256712,
+        "mouth_width": 1.2303963104587334,
+        "face_height": 1.2897792670654618
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.956,
+         "nose_width": 0.914,
+         "mouth_width": 0.882,
+         "face_height": 0.893
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.012962274255475,
+         "nose_width": 4.084489968952603,
+         "mouth_width": 3.872138972068369,
+         "face_height": 4.19471545217018
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8619,
+       "meas_cov90": {
+        "outer_eye_dist": 0.538,
+        "nose_width": 0.868,
+        "mouth_width": 0.712,
+        "face_height": 0.715
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.9469110762937739,
+        "nose_width": 1.7232198776194454,
+        "mouth_width": 1.5723309424923853,
+        "face_height": 1.7555848743105955
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6706943704705104,
+        "nose_width": 0.5795203503331487,
+        "mouth_width": 0.7187552604981801,
+        "face_height": 0.8212680607152522
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.926,
+         "nose_width": 0.884,
+         "mouth_width": 0.96,
+         "face_height": 0.887
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.451227131472674,
+         "nose_width": 1.770326531535534,
+         "mouth_width": 2.830677284097726,
+         "face_height": 2.617127416797315
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.9026,
+       "meas_cov90": {
+        "outer_eye_dist": 0.899,
+        "nose_width": 0.899,
+        "mouth_width": 0.876,
+        "face_height": 0.903
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.3468343732664956,
+        "nose_width": 1.654731149415712,
+        "mouth_width": 1.5890049143607439,
+        "face_height": 2.0728203486564873
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.3975226932273957,
+        "nose_width": 0.5072089799440049,
+        "mouth_width": 0.5041049513217875,
+        "face_height": 0.6207531602499777
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.965,
+         "nose_width": 0.86,
+         "mouth_width": 0.952,
+         "face_height": 0.933
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.6211673858022193,
+         "nose_width": 1.4977166115604037,
+         "mouth_width": 2.061857309096297,
+         "face_height": 2.2420580625402233
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6613066249992698,
+      "ledoit_wolf_s": 0.3841660410107579,
+      "factor_analysis_s": 0.00901400001021102,
+      "eb_s": 15.07994300001883
+     },
+     "fitted": {
+      "tau_ml": 1.036293106218796,
+      "tau_cov": 6.692492766821412,
+      "eb": {
+       "s": 1.2955362413452853,
+       "rho": 0.6665597926972072,
+       "ell_m": 0.018659872220749194,
+       "nll_evals": 241
+      }
+     }
+    }
+   ]
+  },
+  "400": {
+   "summary": {
+    "methods": {
+     "naive": {
+      "coef_cov90": {
+       "mean": 0.7172333333333333,
+       "sd": 0.0027098585448936683
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.2343333333333333,
+        "sd": 0.0037859388972001696
+       },
+       "nose_width": {
+        "mean": 0.4096666666666667,
+        "sd": 0.010066445913694311
+       },
+       "mouth_width": {
+        "mean": 0.3213333333333333,
+        "sd": 0.029501412395567323
+       },
+       "face_height": {
+        "mean": 0.412,
+        "sd": 0.02066397831977182
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6881278134499746,
+        "sd": 0.024312025571058358
+       },
+       "nose_width": {
+        "mean": 1.2900472871619266,
+        "sd": 0.02239558826017038
+       },
+       "mouth_width": {
+        "mean": 1.04319585505733,
+        "sd": 0.010581417755825285
+       },
+       "face_height": {
+        "mean": 1.3696503135025326,
+        "sd": 0.10074611592157504
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1510480863805792,
+        "sd": 0.043560138824245496
+       },
+       "nose_width": {
+        "mean": 1.2014069304199826,
+        "sd": 0.044182107446104193
+       },
+       "mouth_width": {
+        "mean": 1.231108900285801,
+        "sd": 0.07738705447106936
+       },
+       "face_height": {
+        "mean": 1.2421626550952058,
+        "sd": 0.06183859740692168
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.8896666666666667,
+         "sd": 0.04086971168644741
+        },
+        "nose_width": {
+         "mean": 0.9136666666666667,
+         "sd": 0.028290163190291626
+        },
+        "mouth_width": {
+         "mean": 0.9003333333333333,
+         "sd": 0.012662279942148398
+        },
+        "face_height": {
+         "mean": 0.9183333333333333,
+         "sd": 0.022744962812309328
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.6877506841672614,
+         "sd": 0.4260898740344433
+        },
+        "nose_width": {
+         "mean": 4.122130574591331,
+         "sd": 0.30545603070162397
+        },
+        "mouth_width": {
+         "mean": 4.063512962828871,
+         "sd": 0.3074446255147581
+        },
+        "face_height": {
+         "mean": 4.304941633278674,
+         "sd": 0.45405056682815476
+        }
+       }
+      }
+     },
+     "gnm_style": {
+      "coef_cov90": {
+       "mean": 0.7129333333333333,
+       "sd": 0.00452806065919323
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.22866666666666666,
+        "sd": 0.0177857620959388
+       },
+       "nose_width": {
+        "mean": 0.38000000000000006,
+        "sd": 0.017088007490635077
+       },
+       "mouth_width": {
+        "mean": 0.3033333333333333,
+        "sd": 0.014364307617610175
+       },
+       "face_height": {
+        "mean": 0.39999999999999997,
+        "sd": 0.027513632984395204
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7630618046043258,
+        "sd": 0.011068705525168261
+       },
+       "nose_width": {
+        "mean": 1.3830431794504159,
+        "sd": 0.025480538348762488
+       },
+       "mouth_width": {
+        "mean": 1.139357833495174,
+        "sd": 0.013180795448147261
+       },
+       "face_height": {
+        "mean": 1.4549128730728274,
+        "sd": 0.037687874463388206
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.281529260361974,
+        "sd": 0.05205744256434613
+       },
+       "nose_width": {
+        "mean": 1.3971709438230286,
+        "sd": 0.08865750275317931
+       },
+       "mouth_width": {
+        "mean": 1.3933501282017857,
+        "sd": 0.02930487508607113
+       },
+       "face_height": {
+        "mean": 1.3840624555689267,
+        "sd": 0.10529621955113845
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.8903333333333334,
+         "sd": 0.025696951829610733
+        },
+        "nose_width": {
+         "mean": 0.9129999999999999,
+         "sd": 0.022271057451320107
+        },
+        "mouth_width": {
+         "mean": 0.9033333333333333,
+         "sd": 0.01250333288900738
+        },
+        "face_height": {
+         "mean": 0.9196666666666666,
+         "sd": 0.02898850346832915
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.1421502348322035,
+         "sd": 0.32172289699930207
+        },
+        "nose_width": {
+         "mean": 4.725352456204193,
+         "sd": 0.3220181422639472
+        },
+        "mouth_width": {
+         "mean": 4.604875353208949,
+         "sd": 0.12435681418475981
+        },
+        "face_height": {
+         "mean": 4.852140398679332,
+         "sd": 0.7075472321155314
+        }
+       }
+      }
+     },
+     "temp_ml": {
+      "coef_cov90": {
+       "mean": 0.7292333333333335,
+       "sd": 0.0034847285881878048
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.24166666666666667,
+        "sd": 0.0023094010767585054
+       },
+       "nose_width": {
+        "mean": 0.4226666666666667,
+        "sd": 0.016653327995729043
+       },
+       "mouth_width": {
+        "mean": 0.33066666666666666,
+        "sd": 0.033501243758005964
+       },
+       "face_height": {
+        "mean": 0.426,
+        "sd": 0.02563201123595259
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.707153970433143,
+        "sd": 0.026980568704091823
+       },
+       "nose_width": {
+        "mean": 1.3242565425984203,
+        "sd": 0.026482854373130072
+       },
+       "mouth_width": {
+        "mean": 1.0737639593228965,
+        "sd": 0.007215521655623766
+       },
+       "face_height": {
+        "mean": 1.4048705685120921,
+        "sd": 0.10628326896218046
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1485618130291562,
+        "sd": 0.04272034117749592
+       },
+       "nose_width": {
+        "mean": 1.1987030258121942,
+        "sd": 0.04260211093643137
+       },
+       "mouth_width": {
+        "mean": 1.2301945025282053,
+        "sd": 0.07765661899462573
+       },
+       "face_height": {
+        "mean": 1.2381447877228957,
+        "sd": 0.060245851220810415
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.8889999999999999,
+         "sd": 0.0412431812546026
+        },
+        "nose_width": {
+         "mean": 0.9129999999999999,
+         "sd": 0.02986636904613612
+        },
+        "mouth_width": {
+         "mean": 0.9016666666666667,
+         "sd": 0.011930353445448865
+        },
+        "face_height": {
+         "mean": 0.9193333333333333,
+         "sd": 0.02136195996001617
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.6756804847105937,
+         "sd": 0.41519808336751707
+        },
+        "nose_width": {
+         "mean": 4.109597989757934,
+         "sd": 0.3200071680852861
+        },
+        "mouth_width": {
+         "mean": 4.059538143039897,
+         "sd": 0.307393617125075
+        },
+        "face_height": {
+         "mean": 4.288871150506788,
+         "sd": 0.39497072025281377
+        }
+       }
+      }
+     },
+     "temp_cov": {
+      "coef_cov90": {
+       "mean": 0.9101666666666667,
+       "sd": 0.0053463383107818
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.8150000000000001,
+        "sd": 0.0363730669589464
+       },
+       "nose_width": {
+        "mean": 0.9290000000000002,
+        "sd": 0.007549834435270757
+       },
+       "mouth_width": {
+        "mean": 0.9263333333333333,
+        "sd": 0.0025166114784235852
+       },
+       "face_height": {
+        "mean": 0.9263333333333335,
+        "sd": 0.00838649708360609
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 2.85365816602938,
+        "sd": 0.1052581910686444
+       },
+       "nose_width": {
+        "mean": 4.456694003075642,
+        "sd": 0.11687792468150637
+       },
+       "mouth_width": {
+        "mean": 4.181478199250674,
+        "sd": 0.10442386910383558
+       },
+       "face_height": {
+        "mean": 4.5471893093640965,
+        "sd": 0.182778230372159
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.07138505332091,
+        "sd": 0.028239828358596245
+       },
+       "nose_width": {
+        "mean": 1.2353633679657339,
+        "sd": 0.022280227518393318
+       },
+       "mouth_width": {
+        "mean": 1.169729781791988,
+        "sd": 0.017537616312112543
+       },
+       "face_height": {
+        "mean": 1.2835720553141017,
+        "sd": 0.024621356862078354
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.8943333333333333,
+         "sd": 0.0345880518869354
+        },
+        "nose_width": {
+         "mean": 0.903,
+         "sd": 0.03143246729100345
+        },
+        "mouth_width": {
+         "mean": 0.9043333333333333,
+         "sd": 0.01882374387132735
+        },
+        "face_height": {
+         "mean": 0.9,
+         "sd": 0.02455605831561737
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.5413198509770036,
+         "sd": 0.3812122694335579
+        },
+        "nose_width": {
+         "mean": 4.138416283688755,
+         "sd": 0.42114837679282346
+        },
+        "mouth_width": {
+         "mean": 3.925893787484116,
+         "sd": 0.24677464179402164
+        },
+        "face_height": {
+         "mean": 4.211851783980994,
+         "sd": 0.18702735032564585
+        }
+       }
+      }
+     },
+     "sandwich_lw": {
+      "coef_cov90": {
+       "mean": 0.8929666666666667,
+       "sd": 0.007197453253292684
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.8666666666666667,
+        "sd": 0.03043572462310262
+       },
+       "nose_width": {
+        "mean": 0.864,
+        "sd": 0.015524174696260037
+       },
+       "mouth_width": {
+        "mean": 0.8886666666666666,
+        "sd": 0.009814954576223648
+       },
+       "face_height": {
+        "mean": 0.8853333333333334,
+        "sd": 0.013316656236958798
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 3.476577332387459,
+        "sd": 0.2486806851859472
+       },
+       "nose_width": {
+        "mean": 3.614448036992193,
+        "sd": 0.030153631142575535
+       },
+       "mouth_width": {
+        "mean": 3.885963653686517,
+        "sd": 0.2593781565624137
+       },
+       "face_height": {
+        "mean": 3.9025040407164124,
+        "sd": 0.06249873954824087
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1510480863805792,
+        "sd": 0.043560138824245496
+       },
+       "nose_width": {
+        "mean": 1.2014069304199826,
+        "sd": 0.044182107446104193
+       },
+       "mouth_width": {
+        "mean": 1.231108900285801,
+        "sd": 0.07738705447106936
+       },
+       "face_height": {
+        "mean": 1.2421626550952058,
+        "sd": 0.06183859740692168
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.8896666666666667,
+         "sd": 0.04086971168644741
+        },
+        "nose_width": {
+         "mean": 0.9136666666666667,
+         "sd": 0.028290163190291626
+        },
+        "mouth_width": {
+         "mean": 0.9003333333333333,
+         "sd": 0.012662279942148398
+        },
+        "face_height": {
+         "mean": 0.9136666666666667,
+         "sd": 0.018036999011291594
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.688145782536729,
+         "sd": 0.4240159942819897
+        },
+        "nose_width": {
+         "mean": 4.123749930356177,
+         "sd": 0.3061290203972638
+        },
+        "mouth_width": {
+         "mean": 4.063667946493803,
+         "sd": 0.30795458456373115
+        },
+        "face_height": {
+         "mean": 4.243129907336551,
+         "sd": 0.39002870017011826
+        }
+       }
+      }
+     },
+     "gls_lw": {
+      "coef_cov90": {
+       "mean": 0.7634666666666666,
+       "sd": 0.004479211240088327
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.4836666666666667,
+        "sd": 0.008326663997864537
+       },
+       "nose_width": {
+        "mean": 0.5393333333333333,
+        "sd": 0.025026652459594585
+       },
+       "mouth_width": {
+        "mean": 0.5286666666666667,
+        "sd": 0.03590728802532065
+       },
+       "face_height": {
+        "mean": 0.5,
+        "sd": 0.002645751311064593
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.048428570542977,
+        "sd": 0.032221395722728495
+       },
+       "nose_width": {
+        "mean": 1.4065114781208505,
+        "sd": 0.0346721397883122
+       },
+       "mouth_width": {
+        "mean": 1.2789200764308561,
+        "sd": 0.02801634210948207
+       },
+       "face_height": {
+        "mean": 1.5458529959765661,
+        "sd": 0.07112996343540841
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.8067950401792588,
+        "sd": 0.02841290288862111
+       },
+       "nose_width": {
+        "mean": 0.9488377815383956,
+        "sd": 0.05420573445051402
+       },
+       "mouth_width": {
+        "mean": 0.8771308140461969,
+        "sd": 0.061874497588616365
+       },
+       "face_height": {
+        "mean": 1.146495742045329,
+        "sd": 0.03980689551554973
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.882,
+         "sd": 0.014525839046333963
+        },
+        "nose_width": {
+         "mean": 0.9183333333333333,
+         "sd": 0.032129944496269075
+        },
+        "mouth_width": {
+         "mean": 0.9203333333333333,
+         "sd": 0.014977761292440661
+        },
+        "face_height": {
+         "mean": 0.9106666666666667,
+         "sd": 0.042723919920032306
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.528983881034737,
+         "sd": 0.15163388854245033
+        },
+        "nose_width": {
+         "mean": 3.3523970224410107,
+         "sd": 0.4237463450040777
+        },
+        "mouth_width": {
+         "mean": 3.0577536000769094,
+         "sd": 0.3668521496144161
+        },
+        "face_height": {
+         "mean": 3.9119188352766074,
+         "sd": 0.45343662149182723
+        }
+       }
+      }
+     },
+     "gls_fa": {
+      "coef_cov90": {
+       "mean": 0.7867000000000001,
+       "sd": 0.003897435053981035
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.5073333333333333,
+        "sd": 0.00763762615825974
+       },
+       "nose_width": {
+        "mean": 0.5496666666666666,
+        "sd": 0.028536526301099284
+       },
+       "mouth_width": {
+        "mean": 0.5353333333333333,
+        "sd": 0.04556680078010012
+       },
+       "face_height": {
+        "mean": 0.505,
+        "sd": 0.023065125189341614
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.9782183333686402,
+        "sd": 0.053377761198248046
+       },
+       "nose_width": {
+        "mean": 1.3080613033937565,
+        "sd": 0.018140868720569775
+       },
+       "mouth_width": {
+        "mean": 1.2549104343926893,
+        "sd": 0.05709841935388573
+       },
+       "face_height": {
+        "mean": 1.5403157981998594,
+        "sd": 0.07788259637879955
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7092520808125214,
+        "sd": 0.02572344051791265
+       },
+       "nose_width": {
+        "mean": 0.8610008219413663,
+        "sd": 0.046296103757456575
+       },
+       "mouth_width": {
+        "mean": 0.8494183774698977,
+        "sd": 0.08953542299553893
+       },
+       "face_height": {
+        "mean": 1.1016881403040064,
+        "sd": 0.023019551830451943
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9043333333333333,
+         "sd": 0.011060440015358048
+        },
+        "nose_width": {
+         "mean": 0.8956666666666666,
+         "sd": 0.040203648258999226
+        },
+        "mouth_width": {
+         "mean": 0.9033333333333333,
+         "sd": 0.016041612554021298
+        },
+        "face_height": {
+         "mean": 0.912,
+         "sd": 0.029512709126747437
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.363825032509293,
+         "sd": 0.04454758396054157
+        },
+        "nose_width": {
+         "mean": 2.8251728629684565,
+         "sd": 0.27190048610701206
+        },
+        "mouth_width": {
+         "mean": 2.7985501727668542,
+         "sd": 0.4203898938905793
+        },
+        "face_height": {
+         "mean": 3.700416989109027,
+         "sd": 0.3478554342010575
+        }
+       }
+      }
+     },
+     "gls_eb": {
+      "coef_cov90": {
+       "mean": 0.8576,
+       "sd": 0.0013076696830622236
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.566,
+        "sd": 0.002645751311064593
+       },
+       "nose_width": {
+        "mean": 0.8506666666666667,
+        "sd": 0.0184481254693623
+       },
+       "mouth_width": {
+        "mean": 0.7703333333333333,
+        "sd": 0.03530344647953419
+       },
+       "face_height": {
+        "mean": 0.7626666666666667,
+        "sd": 0.04110150037812898
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.0096908510656233,
+        "sd": 0.05606747435021293
+       },
+       "nose_width": {
+        "mean": 1.6822101724406096,
+        "sd": 0.03796124788265746
+       },
+       "mouth_width": {
+        "mean": 1.5620327577740396,
+        "sd": 0.08238926462703758
+       },
+       "face_height": {
+        "mean": 1.914895817570146,
+        "sd": 0.17021976620287357
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6696724441205095,
+        "sd": 0.01967067710950215
+       },
+       "nose_width": {
+        "mean": 0.5795594509156315,
+        "sd": 0.014288476539109234
+       },
+       "mouth_width": {
+        "mean": 0.651145332799548,
+        "sd": 0.07752112559125783
+       },
+       "face_height": {
+        "mean": 0.8046705984179021,
+        "sd": 0.009968496646029737
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9023333333333333,
+         "sd": 0.018147543451754948
+        },
+        "nose_width": {
+         "mean": 0.9163333333333333,
+         "sd": 0.0045092497528228985
+        },
+        "mouth_width": {
+         "mean": 0.891,
+         "sd": 0.027838821814150136
+        },
+        "face_height": {
+         "mean": 0.9266666666666667,
+         "sd": 0.012662279942148347
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.2444525721140973,
+         "sd": 0.09952728276624104
+        },
+        "nose_width": {
+         "mean": 2.011155008311108,
+         "sd": 0.07604461497787823
+        },
+        "mouth_width": {
+         "mean": 2.0850233911801412,
+         "sd": 0.10724807248151026
+        },
+        "face_height": {
+         "mean": 2.8712615854312027,
+         "sd": 0.16432851903418796
+        }
+       }
+      }
+     },
+     "oracle": {
+      "coef_cov90": {
+       "mean": 0.8985,
+       "sd": 0.001311487704860425
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.8956666666666667,
+        "sd": 0.011060440015358048
+       },
+       "nose_width": {
+        "mean": 0.8966666666666666,
+        "sd": 0.015695009822658083
+       },
+       "mouth_width": {
+        "mean": 0.8873333333333333,
+        "sd": 0.023028967265887854
+       },
+       "face_height": {
+        "mean": 0.9003333333333333,
+        "sd": 0.0030550504633038962
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.401316806225675,
+        "sd": 0.050360770325709264
+       },
+       "nose_width": {
+        "mean": 1.650175970593357,
+        "sd": 0.01660999856053958
+       },
+       "mouth_width": {
+        "mean": 1.5998267022504218,
+        "sd": 0.1283857452114038
+       },
+       "face_height": {
+        "mean": 2.1220235853461475,
+        "sd": 0.05837535332094898
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.42345605828082133,
+        "sd": 0.02919348487730292
+       },
+       "nose_width": {
+        "mean": 0.5067735604248952,
+        "sd": 0.029473725027848133
+       },
+       "mouth_width": {
+        "mean": 0.4951730574919024,
+        "sd": 0.057614942953168026
+       },
+       "face_height": {
+        "mean": 0.6463424527809485,
+        "sd": 0.00932180495074431
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9036666666666667,
+         "sd": 0.028041635710730834
+        },
+        "nose_width": {
+         "mean": 0.9053333333333334,
+         "sd": 0.015502687938977994
+        },
+        "mouth_width": {
+         "mean": 0.9016666666666667,
+         "sd": 0.021221058723196025
+        },
+        "face_height": {
+         "mean": 0.9143333333333334,
+         "sd": 0.01700980109623078
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.4423190902704117,
+         "sd": 0.06371291437529142
+        },
+        "nose_width": {
+         "mean": 1.6954558817392351,
+         "sd": 0.016604862952540298
+        },
+        "mouth_width": {
+         "mean": 1.6660381829519313,
+         "sd": 0.15259853483142927
+        },
+        "face_height": {
+         "mean": 2.2106152147988194,
+         "sd": 0.0632026811566811
+        }
+       }
+      }
+     }
+    },
+    "timing": {
+     "temp_ml_s": {
+      "mean": 0.6073093473290404,
+      "sd": 0.01796271635514894
+     },
+     "ledoit_wolf_s": {
+      "mean": 0.42440729167234775,
+      "sd": 0.04398296726412443
+     },
+     "factor_analysis_s": {
+      "mean": 0.019218805672911305,
+      "sd": 0.003315914470875461
+     },
+     "eb_s": {
+      "mean": 12.146579860990945,
+      "sd": 0.3458257844241301
+     }
+    },
+    "fitted": {
+     "tau_ml": {
+      "mean": 1.0376830594253708,
+      "sd": 0.004447862558547945
+     },
+     "tau_cov": {
+      "mean": 7.097490448894079,
+      "sd": 0.4089820983987015
+     },
+     "eb": {
+      "s": {
+       "mean": 1.2874341979422317,
+       "sd": 0.005892696791830534
+      },
+      "rho": {
+       "mean": 0.6639864100000988,
+       "sd": 0.004015737276073236
+      },
+      "ell_m": {
+       "mean": 0.01847033458370702,
+       "sd": 5.2793306273584125e-05
+      },
+      "nll_evals": {
+       "mean": 204.0,
+       "sd": 17.69180601295413
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7175,
+       "meas_cov90": {
+        "outer_eye_dist": 0.237,
+        "nose_width": 0.411,
+        "mouth_width": 0.292,
+        "face_height": 0.434
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7104902463796519,
+        "nose_width": 1.304825592503973,
+        "mouth_width": 1.0318401204811485,
+        "face_height": 1.4287599383173015
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.200642512526857,
+        "nose_width": 1.2523399217949058,
+        "mouth_width": 1.2758773778859633,
+        "face_height": 1.2406675766768265
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.89,
+         "mouth_width": 0.905,
+         "face_height": 0.893
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.138103614182608,
+         "nose_width": 4.014448289928639,
+         "mouth_width": 4.372127815644864,
+         "face_height": 3.9255090679353595
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7169,
+       "meas_cov90": {
+        "outer_eye_dist": 0.213,
+        "nose_width": 0.364,
+        "mouth_width": 0.287,
+        "face_height": 0.428
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7713539240141858,
+        "nose_width": 1.3996488001364977,
+        "mouth_width": 1.1347798142238126,
+        "face_height": 1.4681529078045288
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.3415287856343554,
+        "nose_width": 1.4842801603461253,
+        "mouth_width": 1.3655658532521817,
+        "face_height": 1.3453206322575693
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.914,
+         "nose_width": 0.889,
+         "mouth_width": 0.891,
+         "face_height": 0.896
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.501739233025814,
+         "nose_width": 4.6473044584739975,
+         "mouth_width": 4.546555391368839,
+         "face_height": 4.343303379708782
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7298,
+       "meas_cov90": {
+        "outer_eye_dist": 0.243,
+        "nose_width": 0.428,
+        "mouth_width": 0.297,
+        "face_height": 0.453
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7319069039191777,
+        "nose_width": 1.342547753511034,
+        "mouth_width": 1.0656741921024682,
+        "face_height": 1.4689271331003595
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.197219144332379,
+        "nose_width": 1.2478431147539322,
+        "mouth_width": 1.2751762597285454,
+        "face_height": 1.236607898500127
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.925,
+         "nose_width": 0.891,
+         "mouth_width": 0.907,
+         "face_height": 0.895
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.109509225371835,
+         "nose_width": 3.9846841067744085,
+         "mouth_width": 4.36752828372111,
+         "face_height": 3.9574663640016317
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.913,
+       "meas_cov90": {
+        "outer_eye_dist": 0.776,
+        "nose_width": 0.928,
+        "mouth_width": 0.926,
+        "face_height": 0.921
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.784433471025856,
+        "nose_width": 4.342580133960041,
+        "mouth_width": 4.071606922020223,
+        "face_height": 4.546480876330092
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1037220586276388,
+        "nose_width": 1.2096378267584316,
+        "mouth_width": 1.1823951608267318,
+        "face_height": 1.305160176604835
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.887,
+         "nose_width": 0.875,
+         "mouth_width": 0.892,
+         "face_height": 0.873
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.5048873147121657,
+         "nose_width": 3.7154080483086864,
+         "mouth_width": 3.7495265551269603,
+         "face_height": 3.9982412511330288
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8949,
+       "meas_cov90": {
+        "outer_eye_dist": 0.879,
+        "nose_width": 0.848,
+        "mouth_width": 0.883,
+        "face_height": 0.894
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.6676735757285304,
+        "nose_width": 3.596663713395376,
+        "mouth_width": 4.092946553606093,
+        "face_height": 3.9742802667702524
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.200642512526857,
+        "nose_width": 1.2523399217949058,
+        "mouth_width": 1.2758773778859633,
+        "face_height": 1.2406675766768265
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.89,
+         "mouth_width": 0.905,
+         "face_height": 0.895
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.1362646683806386,
+         "nose_width": 4.0153555614601,
+         "mouth_width": 4.372625278921367,
+         "face_height": 3.997843695937359
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7651,
+       "meas_cov90": {
+        "outer_eye_dist": 0.481,
+        "nose_width": 0.515,
+        "mouth_width": 0.488,
+        "face_height": 0.497
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.074732388791659,
+        "nose_width": 1.434461187896133,
+        "mouth_width": 1.2881283983771807,
+        "face_height": 1.528179812564884
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.8139004905735376,
+        "nose_width": 0.9990233748011779,
+        "mouth_width": 0.9483975997537719,
+        "face_height": 1.156957347144941
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.868,
+         "nose_width": 0.915,
+         "mouth_width": 0.937,
+         "face_height": 0.862
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.4900656648119432,
+         "nose_width": 3.3712756442913077,
+         "mouth_width": 3.4731545544449474,
+         "face_height": 3.398890271345087
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7902,
+       "meas_cov90": {
+        "outer_eye_dist": 0.514,
+        "nose_width": 0.528,
+        "mouth_width": 0.484,
+        "face_height": 0.531
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0370374958553321,
+        "nose_width": 1.3225195602739348,
+        "mouth_width": 1.2960184714328673,
+        "face_height": 1.5775418816131799
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.7354406312406225,
+        "nose_width": 0.9103948607283021,
+        "mouth_width": 0.9494204650776352,
+        "face_height": 1.091839193910982
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.894,
+         "nose_width": 0.858,
+         "mouth_width": 0.92,
+         "face_height": 0.878
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.3641962117760533,
+         "nose_width": 2.6986291500434607,
+         "mouth_width": 3.2387857615429256,
+         "face_height": 3.3024449343028435
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8585,
+       "meas_cov90": {
+        "outer_eye_dist": 0.568,
+        "nose_width": 0.846,
+        "mouth_width": 0.765,
+        "face_height": 0.802
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0509249632579896,
+        "nose_width": 1.6798233716322275,
+        "mouth_width": 1.6399605631952578,
+        "face_height": 2.090002554534753
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6907517122836374,
+        "nose_width": 0.5678013336541138,
+        "mouth_width": 0.6830684294122412,
+        "face_height": 0.8158825609379999
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.905,
+         "nose_width": 0.916,
+         "mouth_width": 0.886,
+         "face_height": 0.929
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.3410991609583336,
+         "nose_width": 1.999696781887539,
+         "mouth_width": 2.15505418575177,
+         "face_height": 2.954168959671989
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.8997,
+       "meas_cov90": {
+        "outer_eye_dist": 0.884,
+        "nose_width": 0.909,
+        "mouth_width": 0.862,
+        "face_height": 0.901
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.446162007434629,
+        "nose_width": 1.6317630751125782,
+        "mouth_width": 1.7332814203303462,
+        "face_height": 2.1866252086662237
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.45594438525416886,
+        "nose_width": 0.4819273054519878,
+        "mouth_width": 0.5557103382742987,
+        "face_height": 0.6561671535021351
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.873,
+         "nose_width": 0.921,
+         "mouth_width": 0.878,
+         "face_height": 0.895
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.4015149827756739,
+         "nose_width": 1.7020358025345863,
+         "mouth_width": 1.8256151239466902,
+         "face_height": 2.1511672529548296
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6138544999994338,
+      "ledoit_wolf_s": 0.407014042022638,
+      "factor_analysis_s": 0.02273279201472178,
+      "eb_s": 11.762810291984351
+     },
+     "fitted": {
+      "tau_ml": 1.0415728069517902,
+      "tau_cov": 6.692492766821412,
+      "eb": {
+       "s": 1.2915036310234234,
+       "rho": 0.6663536043497883,
+       "ell_m": 0.01842095363697025,
+       "nll_evals": 188
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7198,
+       "meas_cov90": {
+        "outer_eye_dist": 0.236,
+        "nose_width": 0.419,
+        "mouth_width": 0.351,
+        "face_height": 0.409
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6916440723624605,
+        "nose_width": 1.3010364815855693,
+        "mouth_width": 1.0449683579706432,
+        "face_height": 1.4268671500594061
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1335158829979766,
+        "nose_width": 1.1784764573232334,
+        "mouth_width": 1.141750086013149,
+        "face_height": 1.3047352352234882
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.896,
+         "nose_width": 0.945,
+         "mouth_width": 0.91,
+         "face_height": 0.937
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.6341529462053144,
+         "nose_width": 4.466844164688633,
+         "mouth_width": 3.7572520822846425,
+         "face_height": 4.808002955012245
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7139,
+       "meas_cov90": {
+        "outer_eye_dist": 0.248,
+        "nose_width": 0.378,
+        "mouth_width": 0.309,
+        "face_height": 0.373
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7673387377625268,
+        "nose_width": 1.395774813615496,
+        "mouth_width": 1.1542172318801807,
+        "face_height": 1.4841941369068945
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2546949442435513,
+        "nose_width": 1.4001903743811832,
+        "mouth_width": 1.423969526449166,
+        "face_height": 1.5032411685060945
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.894,
+         "nose_width": 0.933,
+         "mouth_width": 0.916,
+         "face_height": 0.952
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.043148289459179,
+         "nose_width": 5.079220966669627,
+         "mouth_width": 4.7476738125261075,
+         "face_height": 5.660126204677165
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7324,
+       "meas_cov90": {
+        "outer_eye_dist": 0.243,
+        "nose_width": 0.436,
+        "mouth_width": 0.364,
+        "face_height": 0.423
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7111610411736231,
+        "nose_width": 1.3363339265229974,
+        "mouth_width": 1.0760824297432179,
+        "face_height": 1.4634993359225958
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1312599270921773,
+        "nose_width": 1.176102397584421,
+        "mouth_width": 1.1405245229140017,
+        "face_height": 1.2991443793261621
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.898,
+         "nose_width": 0.947,
+         "mouth_width": 0.91,
+         "face_height": 0.935
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.6354973121472907,
+         "nose_width": 4.473222623747495,
+         "mouth_width": 3.7527445426618184,
+         "face_height": 4.725922065900413
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9135,
+       "meas_cov90": {
+        "outer_eye_dist": 0.848,
+        "nose_width": 0.937,
+        "mouth_width": 0.929,
+        "face_height": 0.936
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.974787812311762,
+        "nose_width": 4.576152603752678,
+        "mouth_width": 4.279432104549101,
+        "face_height": 4.730320726565306
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0515797290376852,
+        "nose_width": 1.247989631772624,
+        "mouth_width": 1.1497128269914314,
+        "face_height": 1.2887991050572893
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.932,
+         "nose_width": 0.937,
+         "mouth_width": 0.926,
+         "face_height": 0.906
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.9394404453452094,
+         "nose_width": 4.557679829265252,
+         "mouth_width": 4.207903803684919,
+         "face_height": 4.291140964888719
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.885,
+       "meas_cov90": {
+        "outer_eye_dist": 0.889,
+        "nose_width": 0.865,
+        "mouth_width": 0.9,
+        "face_height": 0.87
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.5666464311471677,
+        "nose_width": 3.597416660321957,
+        "mouth_width": 3.595000639329944,
+        "face_height": 3.8731138100537645
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1335158829979766,
+        "nose_width": 1.1784764573232334,
+        "mouth_width": 1.141750086013149,
+        "face_height": 1.3047352352234882
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.896,
+         "nose_width": 0.945,
+         "mouth_width": 0.91,
+         "face_height": 0.931
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.634912747173601,
+         "nose_width": 4.469328261625874,
+         "mouth_width": 3.756726002051285,
+         "face_height": 4.692879101071
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7584,
+       "meas_cov90": {
+        "outer_eye_dist": 0.477,
+        "nose_width": 0.538,
+        "mouth_width": 0.556,
+        "face_height": 0.502
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0580648206570624,
+        "nose_width": 1.417361360293415,
+        "mouth_width": 1.301173326546538,
+        "face_height": 1.6241533598186462
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.830980870848982,
+        "nose_width": 0.9561381372538601,
+        "mouth_width": 0.8458834664528504,
+        "face_height": 1.1800270994539246
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.897,
+         "nose_width": 0.952,
+         "mouth_width": 0.916,
+         "face_height": 0.928
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.696283665176214,
+         "nose_width": 3.76638853601036,
+         "mouth_width": 2.921900426316962,
+         "face_height": 4.259020308128795
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7825,
+       "meas_cov90": {
+        "outer_eye_dist": 0.499,
+        "nose_width": 0.539,
+        "mouth_width": 0.551,
+        "face_height": 0.497
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.964759143462509,
+        "nose_width": 1.313958873850459,
+        "mouth_width": 1.1897153309760646,
+        "face_height": 1.5925996030660996
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.7082951554712685,
+        "nose_width": 0.8540097598040651,
+        "mouth_width": 0.776695563784242,
+        "face_height": 1.1279936438238067
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.916,
+         "nose_width": 0.938,
+         "mouth_width": 0.888,
+         "face_height": 0.931
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.4081858670442506,
+         "nose_width": 3.1372817964202904,
+         "mouth_width": 2.4013105765966216,
+         "face_height": 3.946488957069937
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8582,
+       "meas_cov90": {
+        "outer_eye_dist": 0.567,
+        "nose_width": 0.835,
+        "mouth_width": 0.808,
+        "face_height": 0.766
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0322984716459902,
+        "nose_width": 1.6454986427270122,
+        "mouth_width": 1.4758096360426025,
+        "face_height": 1.904659923234163
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6518058817448718,
+        "nose_width": 0.5954620104645814,
+        "mouth_width": 0.5627599497429753,
+        "face_height": 0.7968085480725086
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.919,
+         "nose_width": 0.921,
+         "mouth_width": 0.921,
+         "face_height": 0.913
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.249983318054901,
+         "nose_width": 2.092278519541269,
+         "mouth_width": 1.9615550973349207,
+         "face_height": 2.6819950516419793
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.8987,
+       "meas_cov90": {
+        "outer_eye_dist": 0.906,
+        "nose_width": 0.879,
+        "mouth_width": 0.907,
+        "face_height": 0.897
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.410954900158203,
+        "nose_width": 1.6640317206675985,
+        "mouth_width": 1.4771951551728588,
+        "face_height": 2.106385743819129
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.4149991290359026,
+        "nose_width": 0.539338638596006,
+        "mouth_width": 0.4410106966264502,
+        "face_height": 0.6452383158261479
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.928,
+         "nose_width": 0.89,
+         "mouth_width": 0.919,
+         "face_height": 0.927
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.5157362745642728,
+         "nose_width": 1.7077623938728026,
+         "mouth_width": 1.5215371730223417,
+         "face_height": 2.2770002619879013
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6210817089886405,
+      "ledoit_wolf_s": 0.4744271249801386,
+      "factor_analysis_s": 0.01877870800672099,
+      "eb_s": 12.24288137498661
+     },
+     "fitted": {
+      "tau_ml": 1.038642644213297,
+      "tau_cov": 7.510343788212314,
+      "eb": {
+       "s": 1.2901221566264132,
+       "rho": 0.6662558461372197,
+       "ell_m": 0.01846406904373662,
+       "nll_evals": 201
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7144,
+       "meas_cov90": {
+        "outer_eye_dist": 0.23,
+        "nose_width": 0.399,
+        "mouth_width": 0.321,
+        "face_height": 0.393
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6622491216078115,
+        "nose_width": 1.2642797873962375,
+        "mouth_width": 1.0527790867201983,
+        "face_height": 1.2533238521308905
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1189858636169039,
+        "nose_width": 1.173404412141809,
+        "mouth_width": 1.2756992369582907,
+        "face_height": 1.1810851533853024
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.846,
+         "nose_width": 0.906,
+         "mouth_width": 0.886,
+         "face_height": 0.925
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.2909954921138613,
+         "nose_width": 3.885099269156722,
+         "mouth_width": 4.0611589905571055,
+         "face_height": 4.18131287688842
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.708,
+       "meas_cov90": {
+        "outer_eye_dist": 0.225,
+        "nose_width": 0.398,
+        "mouth_width": 0.314,
+        "face_height": 0.399
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7504927520362646,
+        "nose_width": 1.3537059245992535,
+        "mouth_width": 1.1290764543815286,
+        "face_height": 1.4123915745070579
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2483640512080154,
+        "nose_width": 1.3070422967417774,
+        "mouth_width": 1.3905150049040096,
+        "face_height": 1.3036255659431162
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.863,
+         "nose_width": 0.917,
+         "mouth_width": 0.903,
+         "face_height": 0.911
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.881563182011617,
+         "nose_width": 4.449531943468955,
+         "mouth_width": 4.5203968557319,
+         "face_height": 4.552991611652047
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7255,
+       "meas_cov90": {
+        "outer_eye_dist": 0.239,
+        "nose_width": 0.404,
+        "mouth_width": 0.331,
+        "face_height": 0.402
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6783939662066278,
+        "nose_width": 1.293887947761229,
+        "mouth_width": 1.0795352561230038,
+        "face_height": 1.2821852365133215
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1172063676629125,
+        "nose_width": 1.1721635650982296,
+        "mouth_width": 1.2748827249420684,
+        "face_height": 1.1786820853423976
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.844,
+         "nose_width": 0.901,
+         "mouth_width": 0.888,
+         "face_height": 0.928
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.2820349166126555,
+         "nose_width": 3.8708872387518998,
+         "mouth_width": 4.058341602736762,
+         "face_height": 4.183225021618318
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.904,
+       "meas_cov90": {
+        "outer_eye_dist": 0.821,
+        "nose_width": 0.922,
+        "mouth_width": 0.924,
+        "face_height": 0.922
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.801753214750522,
+        "nose_width": 4.451349271514205,
+        "mouth_width": 4.1933955711826965,
+        "face_height": 4.36476632519689
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.058853372297406,
+        "nose_width": 1.248462645366146,
+        "mouth_width": 1.1770813575578016,
+        "face_height": 1.2567568842801804
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.864,
+         "nose_width": 0.897,
+         "mouth_width": 0.895,
+         "face_height": 0.921
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.179631792873636,
+         "nose_width": 4.142160973492324,
+         "mouth_width": 3.820251003640469,
+         "face_height": 4.346173135921235
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.899,
+       "meas_cov90": {
+        "outer_eye_dist": 0.832,
+        "nose_width": 0.879,
+        "mouth_width": 0.883,
+        "face_height": 0.892
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.1954119902866798,
+        "nose_width": 3.6492637372592456,
+        "mouth_width": 3.9699437681235157,
+        "face_height": 3.860118045325221
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1189858636169039,
+        "nose_width": 1.173404412141809,
+        "mouth_width": 1.2756992369582907,
+        "face_height": 1.1810851533853024
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.846,
+         "nose_width": 0.906,
+         "mouth_width": 0.886,
+         "face_height": 0.915
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.293259932055948,
+         "nose_width": 3.8865659679825595,
+         "mouth_width": 4.061652558508756,
+         "face_height": 4.038666925001293
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7669,
+       "meas_cov90": {
+        "outer_eye_dist": 0.493,
+        "nose_width": 0.565,
+        "mouth_width": 0.542,
+        "face_height": 0.501
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0124885021802092,
+        "nose_width": 1.367711886173003,
+        "mouth_width": 1.2474585043688498,
+        "face_height": 1.4852258155461684
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.7755037591152572,
+        "nose_width": 0.8913518325601492,
+        "mouth_width": 0.8371113759319686,
+        "face_height": 1.1025027795371212
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.881,
+         "nose_width": 0.888,
+         "mouth_width": 0.908,
+         "face_height": 0.942
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.400602313116053,
+         "nose_width": 2.919526887021365,
+         "mouth_width": 2.7782058194688197,
+         "face_height": 4.07784592635594
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.7874,
+       "meas_cov90": {
+        "outer_eye_dist": 0.509,
+        "nose_width": 0.582,
+        "mouth_width": 0.571,
+        "face_height": 0.487
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.9328583607880795,
+        "nose_width": 1.2877054760568758,
+        "mouth_width": 1.278997500769136,
+        "face_height": 1.4508059099202988
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6840204557256735,
+        "nose_width": 0.8185978452917319,
+        "mouth_width": 0.8221391035478162,
+        "face_height": 1.0852315831772308
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.903,
+         "nose_width": 0.891,
+         "mouth_width": 0.902,
+         "face_height": 0.927
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.3190930187075756,
+         "nose_width": 2.639607642441619,
+         "mouth_width": 2.755554180161016,
+         "face_height": 3.8523170759543
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8561,
+       "meas_cov90": {
+        "outer_eye_dist": 0.563,
+        "nose_width": 0.871,
+        "mouth_width": 0.738,
+        "face_height": 0.72
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.94584911829289,
+        "nose_width": 1.7213085029625883,
+        "mouth_width": 1.5703280740842585,
+        "face_height": 1.7500249749415222
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6664597383330195,
+        "nose_width": 0.5754150086281997,
+        "mouth_width": 0.7076076192434275,
+        "face_height": 0.801320686243198
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.883,
+         "nose_width": 0.912,
+         "mouth_width": 0.866,
+         "face_height": 0.938
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.142275237329058,
+         "nose_width": 1.9414897235045154,
+         "mouth_width": 2.138460890453733,
+         "face_height": 2.9776207449796397
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.8971,
+       "meas_cov90": {
+        "outer_eye_dist": 0.897,
+        "nose_width": 0.902,
+        "mouth_width": 0.893,
+        "face_height": 0.903
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.3468335110841927,
+        "nose_width": 1.6547331159998946,
+        "mouth_width": 1.5890035312480606,
+        "face_height": 2.0730598035530905
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.3994246605523927,
+        "nose_width": 0.49905473722669175,
+        "mouth_width": 0.48879813757495816,
+        "face_height": 0.6376218890145626
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.91,
+         "nose_width": 0.905,
+         "mouth_width": 0.908,
+         "face_height": 0.921
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.409706013471288,
+         "nose_width": 1.6765694488103162,
+         "mouth_width": 1.6509622518867617,
+         "face_height": 2.2036781294537278
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.5869918329990469,
+      "ledoit_wolf_s": 0.39178070801426657,
+      "factor_analysis_s": 0.016144916997291148,
+      "eb_s": 12.434047916001873
+     },
+     "fitted": {
+      "tau_ml": 1.0328337271110248,
+      "tau_cov": 7.0896347916485105,
+      "eb": {
+       "s": 1.2806768061768583,
+       "rho": 0.6593497795132888,
+       "ell_m": 0.018525981070414203,
+       "nll_evals": 223
+      }
+     }
+    }
+   ]
+  },
+  "2000": {
+   "summary": {
+    "methods": {
+     "naive": {
+      "coef_cov90": {
+       "mean": 0.7194333333333334,
+       "sd": 0.004508140784551102
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.25366666666666665,
+        "sd": 0.0015275252316519481
+       },
+       "nose_width": {
+        "mean": 0.4093333333333333,
+        "sd": 0.0005773502691896263
+       },
+       "mouth_width": {
+        "mean": 0.342,
+        "sd": 0.028618176042508367
+       },
+       "face_height": {
+        "mean": 0.414,
+        "sd": 0.015524174696260011
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6881232757191934,
+        "sd": 0.024307146677154185
+       },
+       "nose_width": {
+        "mean": 1.2900551509916458,
+        "sd": 0.022359776961220712
+       },
+       "mouth_width": {
+        "mean": 1.0431952086244902,
+        "sd": 0.01057868173342159
+       },
+       "face_height": {
+        "mean": 1.3700461048275405,
+        "sd": 0.1037314949558202
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1183972065725254,
+        "sd": 0.03261331343711936
+       },
+       "nose_width": {
+        "mean": 1.1966276441528183,
+        "sd": 0.01040682928940151
+       },
+       "mouth_width": {
+        "mean": 1.2516429564940215,
+        "sd": 0.06353995051848041
+       },
+       "face_height": {
+        "mean": 1.2501746592066,
+        "sd": 0.08290711597649553
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.914,
+         "sd": 0.011789826122551606
+        },
+        "nose_width": {
+         "mean": 0.8863333333333334,
+         "sd": 0.010115993936995688
+        },
+        "mouth_width": {
+         "mean": 0.8923333333333333,
+         "sd": 0.007505553499465142
+        },
+        "face_height": {
+         "mean": 0.895,
+         "sd": 0.01216552506059645
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.810288134660015,
+         "sd": 0.13332459669216862
+        },
+        "nose_width": {
+         "mean": 3.821034002579104,
+         "sd": 0.08195505804136369
+        },
+        "mouth_width": {
+         "mean": 4.056938104126656,
+         "sd": 0.2360079039318973
+        },
+        "face_height": {
+         "mean": 4.067463314882912,
+         "sd": 0.127252932060462
+        }
+       }
+      }
+     },
+     "gnm_style": {
+      "coef_cov90": {
+       "mean": 0.7183,
+       "sd": 0.00877895210147544
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.25066666666666665,
+        "sd": 0.00802080627701065
+       },
+       "nose_width": {
+        "mean": 0.38466666666666666,
+        "sd": 0.006506407098647717
+       },
+       "mouth_width": {
+        "mean": 0.3273333333333333,
+        "sd": 0.0011547005383792527
+       },
+       "face_height": {
+        "mean": 0.39766666666666667,
+        "sd": 0.011590225767142453
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7630577250337834,
+        "sd": 0.011061210563684684
+       },
+       "nose_width": {
+        "mean": 1.3830489918629016,
+        "sd": 0.025440216362246568
+       },
+       "mouth_width": {
+        "mean": 1.1393577396212178,
+        "sd": 0.013183483374039587
+       },
+       "face_height": {
+        "mean": 1.4552921187554373,
+        "sd": 0.040815790793199254
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.243210623061982,
+        "sd": 0.03792081756589226
+       },
+       "nose_width": {
+        "mean": 1.389828472201696,
+        "sd": 0.05111859886741828
+       },
+       "mouth_width": {
+        "mean": 1.4264588351665457,
+        "sd": 0.060647971015612465
+       },
+       "face_height": {
+        "mean": 1.394419558143835,
+        "sd": 0.13381036526363652
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9113333333333333,
+         "sd": 0.015011106998930284
+        },
+        "nose_width": {
+         "mean": 0.8923333333333333,
+         "sd": 0.0063508529610858885
+        },
+        "mouth_width": {
+         "mean": 0.8923333333333333,
+         "sd": 0.0041633319989322695
+        },
+        "face_height": {
+         "mean": 0.8956666666666667,
+         "sd": 0.0020816659994661343
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 4.195988514161515,
+         "sd": 0.25562601908145893
+        },
+        "nose_width": {
+         "mean": 4.48084055110655,
+         "sd": 0.21545464871624612
+        },
+        "mouth_width": {
+         "mean": 4.619729597928436,
+         "sd": 0.27706661165441177
+        },
+        "face_height": {
+         "mean": 4.521461479007178,
+         "sd": 0.45473465334991153
+        }
+       }
+      }
+     },
+     "temp_ml": {
+      "coef_cov90": {
+       "mean": 0.7279666666666667,
+       "sd": 0.00450924975282284
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.25866666666666666,
+        "sd": 0.0015275252316519481
+       },
+       "nose_width": {
+        "mean": 0.424,
+        "sd": 0.008717797887081356
+       },
+       "mouth_width": {
+        "mean": 0.34933333333333333,
+        "sd": 0.029569128044860123
+       },
+       "face_height": {
+        "mean": 0.42533333333333334,
+        "sd": 0.01692138686199609
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.7043324019617802,
+        "sd": 0.025859903605500913
+       },
+       "nose_width": {
+        "mean": 1.3192449259721484,
+        "sd": 0.02619945384658624
+       },
+       "mouth_width": {
+        "mean": 1.0692413063620425,
+        "sd": 0.01105797092037663
+       },
+       "face_height": {
+        "mean": 1.4000551386605065,
+        "sd": 0.1088418565068422
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1163367973240208,
+        "sd": 0.032124606799060526
+       },
+       "nose_width": {
+        "mean": 1.1944724783653127,
+        "sd": 0.010139906539841982
+       },
+       "mouth_width": {
+        "mean": 1.2508364560202938,
+        "sd": 0.06371975999663243
+       },
+       "face_height": {
+        "mean": 1.2471858901226283,
+        "sd": 0.08141130803721588
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9126666666666666,
+         "sd": 0.013576941236277546
+        },
+        "nose_width": {
+         "mean": 0.8876666666666667,
+         "sd": 0.008962886439832509
+        },
+        "mouth_width": {
+         "mean": 0.8926666666666666,
+         "sd": 0.008621678104251716
+        },
+        "face_height": {
+         "mean": 0.8943333333333334,
+         "sd": 0.010785793124908967
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.804283325277058,
+         "sd": 0.1514690191439549
+        },
+        "nose_width": {
+         "mean": 3.815902299361405,
+         "sd": 0.07798879380418616
+        },
+        "mouth_width": {
+         "mean": 4.05930235635303,
+         "sd": 0.2416998256374797
+        },
+        "face_height": {
+         "mean": 4.061187531856913,
+         "sd": 0.12330379431942351
+        }
+       }
+      }
+     },
+     "temp_cov": {
+      "coef_cov90": {
+       "mean": 0.9139333333333334,
+       "sd": 0.0014502873278538122
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.8326666666666668,
+        "sd": 0.012583057392117928
+       },
+       "nose_width": {
+        "mean": 0.9313333333333333,
+        "sd": 0.0025166114784235852
+       },
+       "mouth_width": {
+        "mean": 0.9363333333333334,
+        "sd": 0.003214550253664258
+       },
+       "face_height": {
+        "mean": 0.9203333333333333,
+        "sd": 0.00850490054811539
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 2.892566973312159,
+        "sd": 0.11332203524133028
+       },
+       "nose_width": {
+        "mean": 4.502682778932971,
+        "sd": 0.09897503851378119
+       },
+       "mouth_width": {
+        "mean": 4.230813600725637,
+        "sd": 0.11685117460364645
+       },
+       "face_height": {
+        "mean": 4.596505921881533,
+        "sd": 0.2389944096169717
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.052558033496892,
+        "sd": 0.01090009712181181
+       },
+       "nose_width": {
+        "mean": 1.2349948178473604,
+        "sd": 0.039046546278642895
+       },
+       "mouth_width": {
+        "mean": 1.1640282226131553,
+        "sd": 0.0327505574285656
+       },
+       "face_height": {
+        "mean": 1.3019412222538096,
+        "sd": 0.09059860627714668
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9103333333333333,
+         "sd": 0.0020816659994661348
+        },
+        "nose_width": {
+         "mean": 0.8996666666666666,
+         "sd": 0.0032145502536643214
+        },
+        "mouth_width": {
+         "mean": 0.9113333333333333,
+         "sd": 0.007571877794400371
+        },
+        "face_height": {
+         "mean": 0.903,
+         "sd": 0.014000000000000012
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.5525419614470253,
+         "sd": 0.07376687554913317
+        },
+        "nose_width": {
+         "mean": 4.035782025671865,
+         "sd": 0.06734504214168198
+        },
+        "mouth_width": {
+         "mean": 3.9301131434498884,
+         "sd": 0.06534074071072252
+        },
+        "face_height": {
+         "mean": 4.30339239755957,
+         "sd": 0.15866044324588227
+        }
+       }
+      }
+     },
+     "sandwich_lw": {
+      "coef_cov90": {
+       "mean": 0.8933,
+       "sd": 0.005311308689955847
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.9046666666666666,
+        "sd": 0.014364307617610175
+       },
+       "nose_width": {
+        "mean": 0.884,
+        "sd": 0.006082762530298225
+       },
+       "mouth_width": {
+        "mean": 0.886,
+        "sd": 0.016370705543744916
+       },
+       "face_height": {
+        "mean": 0.8929999999999999,
+        "sd": 0.002645751311064593
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 3.7021992530976697,
+        "sd": 0.15570258365133302
+       },
+       "nose_width": {
+        "mean": 3.7957800624864024,
+        "sd": 0.105128473219376
+       },
+       "mouth_width": {
+        "mean": 3.98319730888574,
+        "sd": 0.2897958286052619
+       },
+       "face_height": {
+        "mean": 4.039839018381659,
+        "sd": 0.2083089793543206
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 1.1183972065725254,
+        "sd": 0.03261331343711936
+       },
+       "nose_width": {
+        "mean": 1.1966276441528183,
+        "sd": 0.01040682928940151
+       },
+       "mouth_width": {
+        "mean": 1.2516429564940215,
+        "sd": 0.06353995051848041
+       },
+       "face_height": {
+        "mean": 1.2501746592066,
+        "sd": 0.08290711597649553
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.914,
+         "sd": 0.011789826122551606
+        },
+        "nose_width": {
+         "mean": 0.8866666666666667,
+         "sd": 0.010692676621563636
+        },
+        "mouth_width": {
+         "mean": 0.8923333333333333,
+         "sd": 0.007505553499465142
+        },
+        "face_height": {
+         "mean": 0.8976666666666667,
+         "sd": 0.008082903768654767
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 3.8102971223462396,
+         "sd": 0.13279471651570948
+        },
+        "nose_width": {
+         "mean": 3.820944464737876,
+         "sd": 0.08323919712136355
+        },
+        "mouth_width": {
+         "mean": 4.056555918533891,
+         "sd": 0.23568146961911832
+        },
+        "face_height": {
+         "mean": 4.107282417865093,
+         "sd": 0.1461839542273658
+        }
+       }
+      }
+     },
+     "gls_lw": {
+      "coef_cov90": {
+       "mean": 0.6974666666666667,
+       "sd": 0.006822267462752664
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.5723333333333334,
+        "sd": 0.007234178138070241
+       },
+       "nose_width": {
+        "mean": 0.5973333333333333,
+        "sd": 0.01721433511156716
+       },
+       "mouth_width": {
+        "mean": 0.5943333333333333,
+        "sd": 0.019008769905844356
+       },
+       "face_height": {
+        "mean": 0.57,
+        "sd": 0.011357816691600518
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 0.9876940878620077,
+        "sd": 0.006285411227178832
+       },
+       "nose_width": {
+        "mean": 1.2527760774546766,
+        "sd": 0.053120065528537985
+       },
+       "mouth_width": {
+        "mean": 1.1421439861711777,
+        "sd": 0.04195737205024361
+       },
+       "face_height": {
+        "mean": 1.5128255906995856,
+        "sd": 0.05325376778571603
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6185778897222882,
+        "sd": 0.03356199591554045
+       },
+       "nose_width": {
+        "mean": 0.7473189322585522,
+        "sd": 0.013747325876751426
+       },
+       "mouth_width": {
+        "mean": 0.6981597445431257,
+        "sd": 0.04281206433222543
+       },
+       "face_height": {
+        "mean": 0.9550086686330036,
+        "sd": 0.010949760354770072
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9016666666666667,
+         "sd": 0.006658328118479399
+        },
+        "nose_width": {
+         "mean": 0.8966666666666666,
+         "sd": 0.001527525231651948
+        },
+        "mouth_width": {
+         "mean": 0.9073333333333333,
+         "sd": 0.017243356208503435
+        },
+        "face_height": {
+         "mean": 0.9043333333333333,
+         "sd": 0.0070237691685684995
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.0102493474404817,
+         "sd": 0.08561958308380524
+        },
+        "nose_width": {
+         "mean": 2.422184795901583,
+         "sd": 0.008608620854867901
+        },
+        "mouth_width": {
+         "mean": 2.3245122892707535,
+         "sd": 0.07938453773011131
+        },
+        "face_height": {
+         "mean": 3.176041610662395,
+         "sd": 0.08849566763902723
+        }
+       }
+      }
+     },
+     "gls_fa": {
+      "coef_cov90": {
+       "mean": 0.8315333333333333,
+       "sd": 0.004085747585611917
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.676,
+        "sd": 0.007211102550927985
+       },
+       "nose_width": {
+        "mean": 0.774,
+        "sd": 0.010148891565092228
+       },
+       "mouth_width": {
+        "mean": 0.779,
+        "sd": 0.02306512518934161
+       },
+       "face_height": {
+        "mean": 0.597,
+        "sd": 0.020223748416156703
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.183415664670568,
+        "sd": 0.03770860735560001
+       },
+       "nose_width": {
+        "mean": 1.5874627820374565,
+        "sd": 0.0558956263267167
+       },
+       "mouth_width": {
+        "mean": 1.5452412542129563,
+        "sd": 0.11233656564518057
+       },
+       "face_height": {
+        "mean": 1.7544709819984856,
+        "sd": 0.0779654061545956
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.5938983835861482,
+        "sd": 0.017618163969246155
+       },
+       "nose_width": {
+        "mean": 0.664231884973335,
+        "sd": 0.009324381644049569
+       },
+       "mouth_width": {
+        "mean": 0.628030021022696,
+        "sd": 0.04339901034528346
+       },
+       "face_height": {
+        "mean": 1.027803572023778,
+        "sd": 0.0512316191743367
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9143333333333334,
+         "sd": 0.012503332889007379
+        },
+        "nose_width": {
+         "mean": 0.896,
+         "sd": 0.006244997998398403
+        },
+        "mouth_width": {
+         "mean": 0.9039999999999999,
+         "sd": 0.009539392014169465
+        },
+        "face_height": {
+         "mean": 0.891,
+         "sd": 0.016093476939431094
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.9980051013794025,
+         "sd": 0.10843968531427683
+        },
+        "nose_width": {
+         "mean": 2.1803876296972535,
+         "sd": 0.03692795081184797
+        },
+        "mouth_width": {
+         "mean": 2.0983899248851974,
+         "sd": 0.08690241329290962
+        },
+        "face_height": {
+         "mean": 3.321669629971583,
+         "sd": 0.06788564735198284
+        }
+       }
+      }
+     },
+     "gls_eb": {
+      "coef_cov90": {
+       "mean": 0.8597666666666667,
+       "sd": 0.002328805129961179
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.5519999999999999,
+        "sd": 0.048999999999999974
+       },
+       "nose_width": {
+        "mean": 0.8473333333333333,
+        "sd": 0.015373136743466954
+       },
+       "mouth_width": {
+        "mean": 0.7693333333333334,
+        "sd": 0.0430619708482245
+       },
+       "face_height": {
+        "mean": 0.7463333333333333,
+        "sd": 0.05103266927501772
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.0090696609470875,
+        "sd": 0.05624269019410949
+       },
+       "nose_width": {
+        "mean": 1.6811789564799822,
+        "sd": 0.03668813757685263
+       },
+       "mouth_width": {
+        "mean": 1.5611251433813536,
+        "sd": 0.08154525814228943
+       },
+       "face_height": {
+        "mean": 1.9123741520950468,
+        "sd": 0.16874588996777967
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.6616349516749841,
+        "sd": 0.0077013703586565575
+       },
+       "nose_width": {
+        "mean": 0.5834801159498683,
+        "sd": 0.007050292274676199
+       },
+       "mouth_width": {
+        "mean": 0.6499023964874112,
+        "sd": 0.079842023144958
+       },
+       "face_height": {
+        "mean": 0.8249794424302985,
+        "sd": 0.010998580218678592
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9129999999999999,
+         "sd": 0.007211102550927985
+        },
+        "nose_width": {
+         "mean": 0.8929999999999999,
+         "sd": 0.011532562594670805
+        },
+        "mouth_width": {
+         "mean": 0.904,
+         "sd": 0.03011644069275122
+        },
+        "face_height": {
+         "mean": 0.9003333333333333,
+         "sd": 0.0032145502536643214
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 2.244598860602482,
+         "sd": 0.07245349742698888
+        },
+        "nose_width": {
+         "mean": 1.8692727200501071,
+         "sd": 0.031025597925887202
+        },
+        "mouth_width": {
+         "mean": 2.173975652083362,
+         "sd": 0.1309682750216578
+        },
+        "face_height": {
+         "mean": 2.6899612316512567,
+         "sd": 0.03906502046537176
+        }
+       }
+      }
+     },
+     "oracle": {
+      "coef_cov90": {
+       "mean": 0.8970666666666668,
+       "sd": 0.0014364307617610475
+      },
+      "meas_cov90": {
+       "outer_eye_dist": {
+        "mean": 0.9076666666666667,
+        "sd": 0.0020816659994661343
+       },
+       "nose_width": {
+        "mean": 0.9,
+        "sd": 0.008660254037844395
+       },
+       "mouth_width": {
+        "mean": 0.91,
+        "sd": 0.004358898943540678
+       },
+       "face_height": {
+        "mean": 0.899,
+        "sd": 0.005291502622129186
+       }
+      },
+      "meas_width_mm": {
+       "outer_eye_dist": {
+        "mean": 1.4013169540213586,
+        "sd": 0.05035842467412579
+       },
+       "nose_width": {
+        "mean": 1.6501693427540027,
+        "sd": 0.01661344869023973
+       },
+       "mouth_width": {
+        "mean": 1.59982727977056,
+        "sd": 0.1283842562243287
+       },
+       "face_height": {
+        "mean": 2.122288218678031,
+        "sd": 0.059140551981575334
+       }
+      },
+      "meas_rmse_mm": {
+       "outer_eye_dist": {
+        "mean": 0.4206461038303579,
+        "sd": 0.017727282620998357
+       },
+       "nose_width": {
+        "mean": 0.5024033477262909,
+        "sd": 0.00599933482325006
+       },
+       "mouth_width": {
+        "mean": 0.47690012936618736,
+        "sd": 0.04526277561556401
+       },
+       "face_height": {
+        "mean": 0.6515144075634994,
+        "sd": 0.017275607080225994
+       }
+      },
+      "conformal": {
+       "meas_cov90": {
+        "outer_eye_dist": {
+         "mean": 0.9033333333333333,
+         "sd": 0.01650252505931543
+        },
+        "nose_width": {
+         "mean": 0.8946666666666667,
+         "sd": 0.010598742063723106
+        },
+        "mouth_width": {
+         "mean": 0.908,
+         "sd": 0.018330302779823376
+        },
+        "face_height": {
+         "mean": 0.9056666666666667,
+         "sd": 0.008082903768654767
+        }
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": {
+         "mean": 1.3935806977552867,
+         "sd": 0.1021547909276813
+        },
+        "nose_width": {
+         "mean": 1.6161481410882181,
+         "sd": 0.007478247498515623
+        },
+        "mouth_width": {
+         "mean": 1.6041656844644414,
+         "sd": 0.06480619936073893
+        },
+        "face_height": {
+         "mean": 2.176481769817679,
+         "sd": 0.06890330883199781
+        }
+       }
+      }
+     }
+    },
+    "timing": {
+     "temp_ml_s": {
+      "mean": 0.6187146530040385,
+      "sd": 0.0050133154419761995
+     },
+     "ledoit_wolf_s": {
+      "mean": 0.5834010279989646,
+      "sd": 0.0132513727501708
+     },
+     "factor_analysis_s": {
+      "mean": 0.06451501367458452,
+      "sd": 0.003452920673925959
+     },
+     "eb_s": {
+      "mean": 13.194123027652191,
+      "sd": 1.8156011673317425
+     }
+    },
+    "fitted": {
+     "tau_ml": {
+      "mean": 1.032108916802794,
+      "sd": 0.0058563168958119475
+     },
+     "tau_cov": {
+      "mean": 7.229871123836445,
+      "sd": 0.2428964524166092
+     },
+     "eb": {
+      "s": {
+       "mean": 1.2814909105741659,
+       "sd": 0.0047804039794882664
+      },
+      "rho": {
+       "mean": 0.6612904254652539,
+       "sd": 0.0023130736346130263
+      },
+      "ell_m": {
+       "mean": 0.01841031828790772,
+       "sd": 0.00018474074230620316
+      },
+      "nll_evals": {
+       "mean": 227.0,
+       "sd": 38.58756276314948
+      }
+     }
+    }
+   },
+   "runs": [
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7208,
+       "meas_cov90": {
+        "outer_eye_dist": 0.252,
+        "nose_width": 0.41,
+        "mouth_width": 0.315,
+        "face_height": 0.43
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.710480614931285,
+        "nose_width": 1.304837480721687,
+        "mouth_width": 1.0318414994005558,
+        "face_height": 1.430747256740679
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1352678556470868,
+        "nose_width": 1.2082515309547623,
+        "mouth_width": 1.2706023907591748,
+        "face_height": 1.241858818123605
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.88,
+         "mouth_width": 0.885,
+         "face_height": 0.901
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.95315605173733,
+         "nose_width": 3.8132556580915167,
+         "mouth_width": 3.9785957267113012,
+         "face_height": 4.050407274496984
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7257,
+       "meas_cov90": {
+        "outer_eye_dist": 0.243,
+        "nose_width": 0.378,
+        "mouth_width": 0.328,
+        "face_height": 0.41
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7713407255311524,
+        "nose_width": 1.3996632412115122,
+        "mouth_width": 1.1347824251635266,
+        "face_height": 1.470022821770284
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2685755374721672,
+        "nose_width": 1.4283245003825225,
+        "mouth_width": 1.3624935295418379,
+        "face_height": 1.3523644760228368
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.926,
+         "nose_width": 0.896,
+         "mouth_width": 0.891,
+         "face_height": 0.898
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.400299528306029,
+         "nose_width": 4.723813235336091,
+         "mouth_width": 4.306842211224753,
+         "face_height": 4.2873920491433575
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7283,
+       "meas_cov90": {
+        "outer_eye_dist": 0.257,
+        "nose_width": 0.418,
+        "mouth_width": 0.321,
+        "face_height": 0.444
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7260853308751821,
+        "nose_width": 1.332335129560602,
+        "mouth_width": 1.0564850916598207,
+        "face_height": 1.4600073756586278
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.132988937441922,
+        "nose_width": 1.2057318790839566,
+        "mouth_width": 1.2702829768995196,
+        "face_height": 1.2397949444167502
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.883,
+         "mouth_width": 0.885,
+         "face_height": 0.899
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.9739863428529376,
+         "nose_width": 3.8123370515676767,
+         "mouth_width": 3.984801532198062,
+         "face_height": 4.0369102874335265
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9139,
+       "meas_cov90": {
+        "outer_eye_dist": 0.846,
+        "nose_width": 0.931,
+        "mouth_width": 0.934,
+        "face_height": 0.917
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.0195612925975035,
+        "nose_width": 4.616777782993568,
+        "mouth_width": 4.361790773527553,
+        "face_height": 4.840828401117673
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0600318383101452,
+        "nose_width": 1.2723411766726032,
+        "mouth_width": 1.1883789775390567,
+        "face_height": 1.3668656905165608
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.911,
+         "nose_width": 0.902,
+         "mouth_width": 0.906,
+         "face_height": 0.889
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.620364491053878,
+         "nose_width": 4.076395783552291,
+         "mouth_width": 3.9820461766167545,
+         "face_height": 4.37203063506973
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8977,
+       "meas_cov90": {
+        "outer_eye_dist": 0.921,
+        "nose_width": 0.891,
+        "mouth_width": 0.904,
+        "face_height": 0.896
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.872447212829664,
+        "nose_width": 3.9168171956771616,
+        "mouth_width": 4.181372455897957,
+        "face_height": 3.995407759834128
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1352678556470868,
+        "nose_width": 1.2082515309547623,
+        "mouth_width": 1.2706023907591748,
+        "face_height": 1.241858818123605
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.88,
+         "mouth_width": 0.885,
+         "face_height": 0.905
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.952535728857524,
+         "nose_width": 3.811593092185378,
+         "mouth_width": 3.9786702188678804,
+         "face_height": 4.101836956237538
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.6923,
+       "meas_cov90": {
+        "outer_eye_dist": 0.564,
+        "nose_width": 0.617,
+        "mouth_width": 0.575,
+        "face_height": 0.565
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.994889105271263,
+        "nose_width": 1.2937428723315878,
+        "mouth_width": 1.1757423495793666,
+        "face_height": 1.4970531893944254
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6521417378349559,
+        "nose_width": 0.73162410797233,
+        "mouth_width": 0.7409793830012239,
+        "face_height": 0.9617595515161876
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.894,
+         "nose_width": 0.897,
+         "mouth_width": 0.892,
+         "face_height": 0.897
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.065545981298274,
+         "nose_width": 2.422059884704069,
+         "mouth_width": 2.4098965195809328,
+         "face_height": 3.1180249032092693
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.8362,
+       "meas_cov90": {
+        "outer_eye_dist": 0.674,
+        "nose_width": 0.783,
+        "mouth_width": 0.757,
+        "face_height": 0.574
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.226829671253755,
+        "nose_width": 1.6442390098588227,
+        "mouth_width": 1.6636297422421429,
+        "face_height": 1.7718344622619209
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6093637123955797,
+        "nose_width": 0.6690996547593823,
+        "mouth_width": 0.6781416090726338,
+        "face_height": 1.0551158503188909
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.902,
+         "nose_width": 0.894,
+         "mouth_width": 0.893,
+         "face_height": 0.896
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.98938570373389,
+         "nose_width": 2.1384956006663205,
+         "mouth_width": 2.1986762990802493,
+         "face_height": 3.372942104756937
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8614,
+       "meas_cov90": {
+        "outer_eye_dist": 0.587,
+        "nose_width": 0.84,
+        "mouth_width": 0.772,
+        "face_height": 0.804
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0497991535929645,
+        "nose_width": 1.6785889143584785,
+        "mouth_width": 1.638715151140908,
+        "face_height": 2.0847723128855025
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6583270362008583,
+        "nose_width": 0.588141600546485,
+        "mouth_width": 0.6591196454764802,
+        "face_height": 0.8134821706997671
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.911,
+         "nose_width": 0.881,
+         "mouth_width": 0.897,
+         "face_height": 0.904
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.2163053939024424,
+         "nose_width": 1.8366763402741169,
+         "mouth_width": 2.1433512678641393,
+         "face_height": 2.682234066716139
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.896,
+       "meas_cov90": {
+        "outer_eye_dist": 0.91,
+        "nose_width": 0.895,
+        "mouth_width": 0.905,
+        "face_height": 0.903
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.446161563951661,
+        "nose_width": 1.6317523949123398,
+        "mouth_width": 1.733280238378614,
+        "face_height": 2.187341044183335
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.436052596207126,
+        "nose_width": 0.4987978174034684,
+        "mouth_width": 0.5240591883033601,
+        "face_height": 0.6709943102061133
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.917,
+         "nose_width": 0.893,
+         "mouth_width": 0.888,
+         "face_height": 0.913
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.4823417395376348,
+         "nose_width": 1.621329954907495,
+         "mouth_width": 1.6748879873243112,
+         "face_height": 2.2548662285366676
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6241837500128895,
+      "ledoit_wolf_s": 0.5877003330097068,
+      "factor_analysis_s": 0.0671567500103265,
+      "eb_s": 13.8736254159885
+     },
+     "fitted": {
+      "tau_ml": 1.0302386437055158,
+      "tau_cov": 7.510343788212314,
+      "eb": {
+       "s": 1.2762238997590503,
+       "rho": 0.6591377235016342,
+       "ell_m": 0.018228199631872326,
+       "nll_evals": 224
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7231,
+       "meas_cov90": {
+        "outer_eye_dist": 0.255,
+        "nose_width": 0.409,
+        "mouth_width": 0.372,
+        "face_height": 0.413
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6916398236039265,
+        "nose_width": 1.3009962438045488,
+        "mouth_width": 1.0449696957036918,
+        "face_height": 1.4291200817805771
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1391194558917925,
+        "nose_width": 1.1934550259630392,
+        "mouth_width": 1.1807814000182815,
+        "face_height": 1.336926314194797
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.904,
+         "nose_width": 0.881,
+         "mouth_width": 0.892,
+         "face_height": 0.881
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.7885232488489775,
+         "nose_width": 3.743245426590362,
+         "mouth_width": 3.8700637561741065,
+         "face_height": 4.20238408539309
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7206,
+       "meas_cov90": {
+        "outer_eye_dist": 0.25,
+        "nose_width": 0.385,
+        "mouth_width": 0.326,
+        "face_height": 0.387
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7673361004495376,
+        "nose_width": 1.395722325894129,
+        "mouth_width": 1.1542193424155374,
+        "face_height": 1.486697678632588
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.2614385887363755,
+        "nose_width": 1.4093316259761846,
+        "mouth_width": 1.483129666234167,
+        "face_height": 1.5442055606848706
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.912,
+         "nose_width": 0.885,
+         "mouth_width": 0.897,
+         "face_height": 0.895
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 4.278325334181375,
+         "nose_width": 4.405656603013691,
+         "mouth_width": 4.833983495612744,
+         "face_height": 5.045549300375686
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7323,
+       "meas_cov90": {
+        "outer_eye_dist": 0.259,
+        "nose_width": 0.434,
+        "mouth_width": 0.38,
+        "face_height": 0.421
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7111715288655772,
+        "nose_width": 1.3363196529107686,
+        "mouth_width": 1.0761072258993567,
+        "face_height": 1.465739078111705
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1367164764124902,
+        "nose_width": 1.1916243470289478,
+        "mouth_width": 1.1796592906331609,
+        "face_height": 1.3320406601479184
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.9,
+         "nose_width": 0.882,
+         "mouth_width": 0.891,
+         "face_height": 0.882
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.756085985824438,
+         "nose_width": 3.7397572727408894,
+         "mouth_width": 3.8636235385915767,
+         "face_height": 4.194824249716118
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9154,
+       "meas_cov90": {
+        "outer_eye_dist": 0.831,
+        "nose_width": 0.929,
+        "mouth_width": 0.935,
+        "face_height": 0.914
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.8563867648752184,
+        "nose_width": 4.439907643437289,
+        "mouth_width": 4.13725488500783,
+        "face_height": 4.585467238178517
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.057591467370875,
+        "nose_width": 1.2381978787004329,
+        "mouth_width": 1.1267953200771694,
+        "face_height": 1.340519240972214
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.912,
+         "nose_width": 0.901,
+         "mouth_width": 0.92,
+         "face_height": 0.903
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.5632583818465866,
+         "nose_width": 4.072905510688251,
+         "mouth_width": 3.9515452813430607,
+         "face_height": 4.416177767228888
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8948,
+       "meas_cov90": {
+        "outer_eye_dist": 0.894,
+        "nose_width": 0.881,
+        "mouth_width": 0.872,
+        "face_height": 0.891
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.667125435179665,
+        "nose_width": 3.743293007153478,
+        "mouth_width": 3.6506004623153165,
+        "face_height": 4.266778921564383
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.1391194558917925,
+        "nose_width": 1.1934550259630392,
+        "mouth_width": 1.1807814000182815,
+        "face_height": 1.336926314194797
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.904,
+         "nose_width": 0.881,
+         "mouth_width": 0.892,
+         "face_height": 0.889
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.788781960528421,
+         "nose_width": 3.7427758524115813,
+         "mouth_width": 3.8696755665862117,
+         "face_height": 4.256113015285347
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.7052,
+       "meas_cov90": {
+        "outer_eye_dist": 0.577,
+        "nose_width": 0.585,
+        "mouth_width": 0.595,
+        "face_height": 0.583
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.9849213140572913,
+        "nose_width": 1.2718278877416265,
+        "mouth_width": 1.0951159515020596,
+        "face_height": 1.5721839906560298
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6185741850213295,
+        "nose_width": 0.7572262805002006,
+        "mouth_width": 0.6553552583588532,
+        "face_height": 0.9423749100090051
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.906,
+         "nose_width": 0.895,
+         "mouth_width": 0.926,
+         "face_height": 0.905
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.053575848020633,
+         "nose_width": 2.430855192654729,
+         "mouth_width": 2.252940168205395,
+         "face_height": 3.132200603148787
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.8298,
+       "meas_cov90": {
+        "outer_eye_dist": 0.684,
+        "nose_width": 0.763,
+        "mouth_width": 0.777,
+        "face_height": 0.612
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.1645995250898855,
+        "nose_width": 1.5856578584589778,
+        "mouth_width": 1.4401380959487717,
+        "face_height": 1.8222907890518218
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.5976120026507236,
+        "nose_width": 0.6701150131274589,
+        "mouth_width": 0.6032835105003991,
+        "face_height": 1.0595919968412544
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.927,
+         "nose_width": 0.891,
+         "mouth_width": 0.91,
+         "face_height": 0.873
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.110497261069116,
+         "nose_width": 2.1944440158543923,
+         "mouth_width": 2.0512487036834166,
+         "face_height": 3.347383281706699
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8571,
+       "meas_cov90": {
+        "outer_eye_dist": 0.573,
+        "nose_width": 0.837,
+        "mouth_width": 0.811,
+        "face_height": 0.728
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.0325121231848144,
+        "nose_width": 1.6458544718065669,
+        "mouth_width": 1.4761297915873361,
+        "face_height": 1.9048155892341614
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6561401768801065,
+        "nose_width": 0.58692947245478,
+        "mouth_width": 0.5658517780558844,
+        "face_height": 0.8354001574785888
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.907,
+         "nose_width": 0.894,
+         "mouth_width": 0.937,
+         "face_height": 0.899
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.1905611448752165,
+         "nose_width": 1.872698662823345,
+         "mouth_width": 2.061033022137256,
+         "face_height": 2.6553372315043013
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.8987,
+       "meas_cov90": {
+        "outer_eye_dist": 0.907,
+        "nose_width": 0.895,
+        "mouth_width": 0.913,
+        "face_height": 0.893
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.4109522792837976,
+        "nose_width": 1.6640274082194035,
+        "mouth_width": 1.4771968817725643,
+        "face_height": 2.1077535348311205
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.42461489874917474,
+        "nose_width": 0.5093288203398085,
+        "mouth_width": 0.43380813653325107,
+        "face_height": 0.6454955642446651
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.908,
+         "nose_width": 0.885,
+         "mouth_width": 0.924,
+         "face_height": 0.897
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.4164810018127,
+         "nose_width": 1.6075751116617953,
+         "mouth_width": 1.5476241084818336,
+         "face_height": 2.1254754200298147
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6176232919970062,
+      "ledoit_wolf_s": 0.5939689170045312,
+      "factor_analysis_s": 0.06060791600611992,
+      "eb_s": 11.136781958979554
+     },
+     "fitted": {
+      "tau_ml": 1.0386719309700714,
+      "tau_cov": 7.0896347916485105,
+      "eb": {
+       "s": 1.2855548739546114,
+       "rho": 0.6637359788904639,
+       "ell_m": 0.018405181263547885,
+       "nll_evals": 190
+      }
+     }
+    },
+    {
+     "methods": {
+      "naive": {
+       "coef_cov90": 0.7144,
+       "meas_cov90": {
+        "outer_eye_dist": 0.254,
+        "nose_width": 0.409,
+        "mouth_width": 0.339,
+        "face_height": 0.399
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6622493886223688,
+        "nose_width": 1.2643317284487015,
+        "mouth_width": 1.0527744307692235,
+        "face_height": 1.2502709759613653
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0808043081786969,
+        "nose_width": 1.1881763755406534,
+        "mouth_width": 1.3035450787046086,
+        "face_height": 1.1717388453013986
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.911,
+         "nose_width": 0.898,
+         "mouth_width": 0.9,
+         "face_height": 0.903
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.689185103393738,
+         "nose_width": 3.906600923055435,
+         "mouth_width": 4.322154829494561,
+         "face_height": 3.949598584758661
+        }
+       }
+      },
+      "gnm_style": {
+       "coef_cov90": 0.7086,
+       "meas_cov90": {
+        "outer_eye_dist": 0.259,
+        "nose_width": 0.391,
+        "mouth_width": 0.328,
+        "face_height": 0.396
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.7504963491206601,
+        "nose_width": 1.3537614084830636,
+        "mouth_width": 1.1290714512845887,
+        "face_height": 1.4091558558634398
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.199617742977403,
+        "nose_width": 1.3318292902463813,
+        "mouth_width": 1.4337533097236321,
+        "face_height": 1.2866886377237967
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.896,
+         "nose_width": 0.896,
+         "mouth_width": 0.889,
+         "face_height": 0.894
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.909340679997141,
+         "nose_width": 4.313051814969871,
+         "mouth_width": 4.718363086947812,
+         "face_height": 4.231443087502493
+        }
+       }
+      },
+      "temp_ml": {
+       "coef_cov90": 0.7233,
+       "meas_cov90": {
+        "outer_eye_dist": 0.26,
+        "nose_width": 0.42,
+        "mouth_width": 0.347,
+        "face_height": 0.411
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.6757403461445809,
+        "nose_width": 1.2890799954450745,
+        "mouth_width": 1.0751316015269505,
+        "face_height": 1.2744189622111874
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0793049781176507,
+        "nose_width": 1.186061208983033,
+        "mouth_width": 1.3025671005282007,
+        "face_height": 1.169722065803216
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.911,
+         "nose_width": 0.898,
+         "mouth_width": 0.902,
+         "face_height": 0.902
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.6827776471537983,
+         "nose_width": 3.8956125737756486,
+         "mouth_width": 4.329481998269453,
+         "face_height": 3.9518280584210927
+        }
+       }
+      },
+      "temp_cov": {
+       "coef_cov90": 0.9125,
+       "meas_cov90": {
+        "outer_eye_dist": 0.821,
+        "nose_width": 0.934,
+        "mouth_width": 0.94,
+        "face_height": 0.93
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 2.8017528624637555,
+        "nose_width": 4.451362910368056,
+        "mouth_width": 4.193395143641528,
+        "face_height": 4.3632221263484094
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.040050794809656,
+        "nose_width": 1.1944453981690453,
+        "mouth_width": 1.17691037022324,
+        "face_height": 1.1984387352726538
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.908,
+         "nose_width": 0.896,
+         "mouth_width": 0.908,
+         "face_height": 0.917
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.474003011440611,
+         "nose_width": 3.958044782775052,
+         "mouth_width": 3.856747972389848,
+         "face_height": 4.121968790380091
+        }
+       }
+      },
+      "sandwich_lw": {
+       "coef_cov90": 0.8874,
+       "meas_cov90": {
+        "outer_eye_dist": 0.899,
+        "nose_width": 0.88,
+        "mouth_width": 0.882,
+        "face_height": 0.892
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 3.5670251112836797,
+        "nose_width": 3.727229984628569,
+        "mouth_width": 4.117619008443947,
+        "face_height": 3.8573303737464646
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 1.0808043081786969,
+        "nose_width": 1.1881763755406534,
+        "mouth_width": 1.3035450787046086,
+        "face_height": 1.1717388453013986
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.911,
+         "nose_width": 0.899,
+         "mouth_width": 0.9,
+         "face_height": 0.899
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 3.689573677652773,
+         "nose_width": 3.9084644496166696,
+         "mouth_width": 4.321321970147579,
+         "face_height": 3.963897282072396
+        }
+       }
+      },
+      "gls_lw": {
+       "coef_cov90": 0.6949,
+       "meas_cov90": {
+        "outer_eye_dist": 0.576,
+        "nose_width": 0.59,
+        "mouth_width": 0.613,
+        "face_height": 0.562
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.9832718442574689,
+        "nose_width": 1.1927574722908152,
+        "mouth_width": 1.155573657432107,
+        "face_height": 1.4692395920483017
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.5850177463105792,
+        "nose_width": 0.753106408303126,
+        "mouth_width": 0.6981445922692999,
+        "face_height": 0.9608915443738182
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.905,
+         "nose_width": 0.898,
+         "mouth_width": 0.904,
+         "face_height": 0.911
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.9116262130025383,
+         "nose_width": 2.4136393103459515,
+         "mouth_width": 2.310700180025932,
+         "face_height": 3.2778993256291296
+        }
+       }
+      },
+      "gls_fa": {
+       "coef_cov90": 0.8286,
+       "meas_cov90": {
+        "outer_eye_dist": 0.67,
+        "nose_width": 0.776,
+        "mouth_width": 0.803,
+        "face_height": 0.605
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.1588177976680636,
+        "nose_width": 1.5324914777945693,
+        "mouth_width": 1.5319559244479544,
+        "face_height": 1.6692876946817141
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.5747194357121412,
+        "nose_width": 0.6534809870331638,
+        "mouth_width": 0.6026649434950553,
+        "face_height": 0.9687028689111882
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.914,
+         "nose_width": 0.903,
+         "mouth_width": 0.909,
+         "face_height": 0.904
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.8941323393352012,
+         "nose_width": 2.2082232725710473,
+         "mouth_width": 2.0452447718919267,
+         "face_height": 3.244683503451112
+        }
+       }
+      },
+      "gls_eb": {
+       "coef_cov90": 0.8608,
+       "meas_cov90": {
+        "outer_eye_dist": 0.496,
+        "nose_width": 0.865,
+        "mouth_width": 0.725,
+        "face_height": 0.707
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 0.9448977060634831,
+        "nose_width": 1.719093483274901,
+        "mouth_width": 1.5685304874158164,
+        "face_height": 1.747534554165477
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.6704376419439874,
+        "nose_width": 0.5753692748483397,
+        "mouth_width": 0.7247357659298692,
+        "face_height": 0.8260559991125394
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.921,
+         "nose_width": 0.904,
+         "mouth_width": 0.878,
+         "face_height": 0.898
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 2.326930043029788,
+         "nose_width": 1.8984431570528595,
+         "mouth_width": 2.3175426662486904,
+         "face_height": 2.732312396733329
+        }
+       }
+      },
+      "oracle": {
+       "coef_cov90": 0.8965,
+       "meas_cov90": {
+        "outer_eye_dist": 0.906,
+        "nose_width": 0.91,
+        "mouth_width": 0.912,
+        "face_height": 0.901
+       },
+       "meas_width_mm": {
+        "outer_eye_dist": 1.3468370188286178,
+        "nose_width": 1.6547282251302644,
+        "mouth_width": 1.5890047191605023,
+        "face_height": 2.0717700770196363
+       },
+       "meas_rmse_mm": {
+        "outer_eye_dist": 0.4012708165347728,
+        "nose_width": 0.4990834054355957,
+        "mouth_width": 0.47283306326195096,
+        "face_height": 0.6380533482397197
+       },
+       "conformal": {
+        "meas_cov90": {
+         "outer_eye_dist": 0.885,
+         "nose_width": 0.906,
+         "mouth_width": 0.912,
+         "face_height": 0.907
+        },
+        "meas_width_mm": {
+         "outer_eye_dist": 1.2819193519155252,
+         "nose_width": 1.619539356695364,
+         "mouth_width": 1.5899849575871787,
+         "face_height": 2.149103660886554
+        }
+       }
+      }
+     },
+     "timing": {
+      "temp_ml_s": 0.6143369170022197,
+      "ledoit_wolf_s": 0.5685338339826558,
+      "factor_analysis_s": 0.06578037500730716,
+      "eb_s": 14.571961707988521
+     },
+     "fitted": {
+      "tau_ml": 1.0274161757327946,
+      "tau_cov": 7.0896347916485105,
+      "eb": {
+       "s": 1.2826939580088363,
+       "rho": 0.6609975740036634,
+       "ell_m": 0.018597573968302954,
+       "nll_evals": 267
+      }
+     }
+    }
+   ]
+  }
+ }
+}
