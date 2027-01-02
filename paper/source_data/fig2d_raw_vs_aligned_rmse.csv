@@ -1,0 +1,21 @@
+method,series,rmse_mm
+gnm_style,NoW raw,5.242727175258527
+naive,NoW raw,4.580459281708559
+reg_diag_eb,NoW raw,4.32511379935069
+gls_eb_global,NoW raw,4.134960500625941
+gls_eb_reg,NoW raw,4.196484712941554
+gnm_style,NoW aligned,4.206073865876693
+naive,NoW aligned,3.2722776718725117
+reg_diag_eb,NoW aligned,2.7337372773324007
+gls_eb_global,NoW aligned,2.3756081955321457
+gls_eb_reg,NoW aligned,2.4315167969777747
+gnm_style,ESRC raw,5.4916291722921144
+naive,ESRC raw,4.6748086294915785
+reg_diag_eb,ESRC raw,4.107586959503178
+gls_eb_global,ESRC raw,4.2063511976075825
+gls_eb_reg,ESRC raw,4.121577180929692
+gnm_style,ESRC aligned,4.57400772734218
+naive,ESRC aligned,3.462559980980819
+reg_diag_eb,ESRC aligned,2.491173075110977
+gls_eb_global,ESRC aligned,2.262174005446383
+gls_eb_reg,ESRC aligned,2.1428712376086487

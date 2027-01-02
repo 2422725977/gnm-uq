@@ -14,3 +14,17 @@ results/fitv3_*.png
 results/glr_overlay_*.png
 results/lfw_fit_*.png
 results/lfw_glr_overlay_*.png
+
+# LaTeX build intermediates & figure QA diagnostic overlays
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+paper/review_packet.md
+paper/figures/*.collision-audit.pdf
+paper/figures/*.alignment.svg
