@@ -37,6 +37,7 @@ import re
 import shutil
 import sys
 import tarfile
+import threading
 import time
 import zipfile
 
@@ -64,6 +65,7 @@ except ImportError:
 import colab_now_3d_audit as now_mod
 import colab_now_diag_and_ebfix as diag_mod
 import colab_now_conformal_and_glssand as conf_mod
+import gpu_linalg_t4 as t4_gpu
 
 # Override regime order on shared module so reused evaluators stratify cleanly by ESRC regime.
 ESRC_REGIME_ORDER = ("fg2018_hq", "free_indoors", "free_outdoors", "fg2018_lq")
@@ -616,12 +618,37 @@ def run_esrc_glr(
             img_wh = cached["img_wh"].copy()
             print(f"[resume] {ckpt_path.name}: {int(done_mask.sum())}/{n} done", flush=True)
 
-    detector = YuNetSeeding(yunet_path)
     runner = now_mod.GLRRunner(
         model_path, meta_path, accelerator=accelerator,
         num_threads=num_threads, allow_slow_cpu=allow_slow_cpu,
     )
-    zhandles = {zn: zipfile.ZipFile(zp) for zn, zp in local_zips.items()}
+    roi_size = runner.roi_size
+    worker_lock = threading.Lock()
+    all_zhandles: list[dict[str, zipfile.ZipFile]] = []
+    tls = threading.local()
+
+    def _get_tls():
+        if not hasattr(tls, "det"):
+            tls.det = YuNetSeeding(yunet_path)
+            zh = {zn: zipfile.ZipFile(zp) for zn, zp in local_zips.items()}
+            tls.zh = zh
+            with worker_lock:
+                all_zhandles.append(zh)
+        return tls.det, tls.zh
+
+    def _prep_one(idx: int):
+        it_p = manifest[idx]
+        det_t, zh_t = _get_tls()
+        raw_b = zh_t[it_p["zip_name"]].read(it_p["member"])
+        with Image.open(io.BytesIO(raw_b)) as im_raw:
+            im = ImageOps.exif_transpose(im_raw).convert("RGB")
+            img_arr = np.asarray(im, dtype=np.uint8)
+        H_p, W_p = img_arr.shape[:2]
+        box_p, src_p, sc_p = det_t.detect(img_arr)
+        exp_p = 0.45 if src_p != "full_frame" else 0.05
+        roi1_p, meta1_p = now_mod.crop_square_roi(img_arr, box_p, roi_size, expansion=exp_p)
+        return idx, img_arr, (W_p, H_p), src_p, float(sc_p), roi1_p, meta1_p
+
     try:
         if lm_idx is None:
             lm_idx = runner.landmark_indices
@@ -659,61 +686,65 @@ def run_esrc_glr(
         todo = np.where(~done_mask)[0].tolist()
         t0 = time.perf_counter()
         newly = 0
-        for i in todo:
-            it = manifest[i]
-            raw = zhandles[it["zip_name"]].read(it["member"])
-            with Image.open(io.BytesIO(raw)) as im_raw:
-                im = ImageOps.exif_transpose(im_raw).convert("RGB")
-                img = np.asarray(im, dtype=np.uint8)
-            H, W = img.shape[:2]
-            img_wh[i] = (W, H)
-            box1, src, sc = detector.detect(img)
-            det_source[i] = src
-            det_score[i] = float(sc)
+        prefetch = 4
+        with ThreadPoolExecutor(max_workers=2) as ex:
+            buf = collections.deque()
+            next_pos = 0
+            while next_pos < min(prefetch, len(todo)):
+                buf.append(ex.submit(_prep_one, todo[next_pos]))
+                next_pos += 1
+            while buf:
+                i, img, (W, H), src, sc, roi1, (sx1, sy1, sc1) = buf.popleft().result()
+                if next_pos < len(todo):
+                    buf.append(ex.submit(_prep_one, todo[next_pos]))
+                    next_pos += 1
+                it = manifest[i]
+                img_wh[i] = (W, H)
+                det_source[i] = src
+                det_score[i] = sc
 
-            exp1 = 0.45 if src != "full_frame" else 0.05
-            roi1, (sx1, sy1, sc1) = now_mod.crop_square_roi(img, box1, runner.roi_size, expansion=exp1)
-            xy1, sig1 = runner.infer(roi1)
-            xy1_img = xy1 / sc1 + np.array([sx1, sy1], dtype=np.float32)
-            ok = np.all(np.isfinite(xy1_img), axis=-1)
-            if ok.sum() >= 10:
-                pts = xy1_img[ok]
-                box2 = (float(pts[:, 0].min()), float(pts[:, 1].min()),
-                        float(pts[:, 0].max()), float(pts[:, 1].max()))
-                roi2, _ = now_mod.crop_square_roi(img, box2, runner.roi_size, expansion=runner.exp_factor)
-                xy2, sig2 = runner.infer(roi2)
-                coords_roi[i], sigmas_roi[i] = xy2, sig2
-                qc_img, qc_xy = roi2, xy2
-            else:
-                coords_roi[i], sigmas_roi[i] = xy1, sig1
-                qc_img, qc_xy = roi1, xy1
+                xy1, sig1 = runner.infer(roi1)
+                xy1_img = xy1 / sc1 + np.array([sx1, sy1], dtype=np.float32)
+                ok = np.all(np.isfinite(xy1_img), axis=-1)
+                if ok.sum() >= 10:
+                    pts = xy1_img[ok]
+                    box2 = (float(pts[:, 0].min()), float(pts[:, 1].min()),
+                            float(pts[:, 0].max()), float(pts[:, 1].max()))
+                    roi2, _ = now_mod.crop_square_roi(img, box2, runner.roi_size, expansion=runner.exp_factor)
+                    xy2, sig2 = runner.infer(roi2)
+                    coords_roi[i], sigmas_roi[i] = xy2, sig2
+                    qc_img, qc_xy = roi2, xy2
+                else:
+                    coords_roi[i], sigmas_roi[i] = xy1, sig1
+                    qc_img, qc_xy = roi1, xy1
 
-            done_mask[i] = True
-            newly += 1
-            if i in qc_targets:
-                ov = Image.fromarray(qc_img.copy())
-                dr = ImageDraw.Draw(ov)
-                for x_p, y_p in qc_xy[::2]:
-                    if np.isfinite(x_p) and np.isfinite(y_p):
-                        dr.ellipse((x_p - 1.5, y_p - 1.5, x_p + 1.5, y_p + 1.5), fill=(0, 255, 120))
-                dr.text((6, 6), f"{it['subject']} {src} ({sc:.2f})", fill=(255, 255, 0))
-                ov.save(ckpt_dir / f"esrc_glr_overlay_{qc_targets[i]}.png")
+                done_mask[i] = True
+                newly += 1
+                if i in qc_targets:
+                    ov = Image.fromarray(qc_img.copy())
+                    dr = ImageDraw.Draw(ov)
+                    for x_p, y_p in qc_xy[::2]:
+                        if np.isfinite(x_p) and np.isfinite(y_p):
+                            dr.ellipse((x_p - 1.5, y_p - 1.5, x_p + 1.5, y_p + 1.5), fill=(0, 255, 120))
+                    dr.text((6, 6), f"{it['subject']} {src} ({sc:.2f})", fill=(255, 255, 0))
+                    ov.save(ckpt_dir / f"esrc_glr_overlay_{qc_targets[i]}.png")
 
-            if newly % save_every == 0 or newly == len(todo):
-                _save()
-            if newly == 1 or newly % 25 == 0 or newly == len(todo):
-                el = time.perf_counter() - t0
-                ms_img = el / newly * 1e3
-                rem = len(todo) - newly
-                eta_m = (rem * ms_img / 1e3) / 60.0
-                print(f"  GLR ESRC: {int(done_mask.sum())}/{n} ({el:.1f}s, {ms_img:.1f} ms/img, "
-                      f"ETA {eta_m:.1f} min, {runner.backend_label})", flush=True)
+                if newly % save_every == 0 or newly == len(todo):
+                    _save()
+                if newly == 1 or newly % 25 == 0 or newly == len(todo):
+                    el = time.perf_counter() - t0
+                    ms_img = el / newly * 1e3
+                    rem = len(todo) - newly
+                    eta_m = (rem * ms_img / 1e3) / 60.0
+                    print(f"  GLR ESRC: {int(done_mask.sum())}/{n} ({el:.1f}s, {ms_img:.1f} ms/img, "
+                          f"ETA {eta_m:.1f} min, {runner.backend_label})", flush=True)
         _save()
         cnt = dict(collections.Counter(det_source))
         print(f"[Stage 1] finished {n}/{n} | det_source={cnt}", flush=True)
     finally:
-        for zf in zhandles.values():
-            zf.close()
+        for zh_d in all_zhandles:
+            for zf in zh_d.values():
+                zf.close()
         runner.close()
         gc.collect()
         print("[GLRRunner] closed cleanly before PyTorch CUDA stages", flush=True)
@@ -722,8 +753,8 @@ def run_esrc_glr(
 
 
 # ----------------------------------------------------------------------------- Stage 2: warm-start & multi-start EB
-def run_esrc_warm_fits(P: dict, glr: dict, ckpt_dir: Path, device=None,
-                       batch_size: int = 24, save_every: int = 200) -> list[dict]:
+def run_esrc_warm_fits(P: dict, glr: dict, ckpt_dir: Path, t4_cfg=None,
+                       batch_size: int = 32, save_every: int = 200) -> list[dict]:
     warm_npz = ckpt_dir / "esrc_warm_fits.npz"
     act = P["active_mask"]
     n = len(glr["uids"])
@@ -757,10 +788,16 @@ def run_esrc_warm_fits(P: dict, glr: dict, ckpt_dir: Path, device=None,
     t0 = time.perf_counter()
     for a in range(0, len(todo), save_every):
         chunk = todo[a:a + save_every]
-        fits = now_mod.fit_batch_torch(
-            P, coords_act[chunk], sigs_act[chunk],
-            mode="bayes", batch_size=batch_size, device=device,
-        )
+        if t4_cfg is not None:
+            fits = t4_gpu.fit_batch_gpu_t4(
+                P, coords_act[chunk], sigs_act[chunk],
+                mode="bayes", batch_size=batch_size, cfg=t4_cfg,
+            )
+        else:
+            fits = now_mod.fit_batch_torch(
+                P, coords_act[chunk], sigs_act[chunk],
+                mode="bayes", batch_size=batch_size, device=None,
+            )
         for idx, ft in zip(chunk, fits):
             R_all[idx] = ft["R"]; t_all[idx] = ft["t"]; lf_all[idx] = float(ft["lf"])
             c_all[idx] = ft["c"]; sig_all[idx] = ft["sig"]; y_all[idx] = ft["y"]
@@ -822,7 +859,7 @@ def pick_stratified_eb_indices(regimes: np.ndarray, n_eb: int) -> list[int]:
 
 
 def run_esrc_eb_multistart(P: dict, warm_lins: list[dict], pick_eb: list[int], out_json: Path,
-                           maxiter_reg: int = 60) -> dict:
+                           maxiter_reg: int = 60, t4_cfg=None) -> dict:
     res = now_mod.load_json_if_exists(out_json, {})
     req_keys = ("eb_temp", "eb_reg_diag", "eb_global", "eb_reg_starts", "eb_reg")
     if all(k in res for k in req_keys) and res.get("pick_eb") == pick_eb:
@@ -835,21 +872,27 @@ def run_esrc_eb_multistart(P: dict, warm_lins: list[dict], pick_eb: list[int], o
     res["pick_eb"] = pick_eb
     res["n_eb"] = len(pick_eb)
 
+    def _run_eb(per_region, with_corr, maxiter, label, init_s=None, init_corr=None):
+        if t4_cfg is not None:
+            return t4_gpu.fit_eb_gpu_t4(
+                P, eb_lins, per_region=per_region, with_corr=with_corr,
+                init_s=init_s, init_corr=init_corr, maxiter=maxiter,
+                label=label, cfg=t4_cfg, eb_batch=10,
+            )
+        return diag_mod.fit_eb_with_fun(
+            P, eb_lins, per_region=per_region, with_corr=with_corr,
+            init_s=init_s, init_corr=init_corr, maxiter=maxiter, label=label,
+        )
+
     if "eb_temp" not in res:
-        res["eb_temp"] = diag_mod.fit_eb_with_fun(P, eb_lins, per_region=False, with_corr=False,
-                                                  maxiter=40, label="esrc_eb_temp")
+        res["eb_temp"] = _run_eb(False, False, 40, "esrc_eb_temp")
         now_mod.atomic_write_json(out_json, res)
     if "eb_reg_diag" not in res:
-        res["eb_reg_diag"] = diag_mod.fit_eb_with_fun(P, eb_lins, per_region=True, with_corr=False,
-                                                      init_s=res["eb_temp"]["s_reg"], maxiter=50,
-                                                      label="esrc_eb_reg_diag")
+        res["eb_reg_diag"] = _run_eb(True, False, 50, "esrc_eb_reg_diag", init_s=res["eb_temp"]["s_reg"])
         now_mod.atomic_write_json(out_json, res)
     if "eb_global" not in res:
-        res["eb_global"] = diag_mod.fit_eb_with_fun(
-            P, eb_lins, per_region=False, with_corr=True,
-            init_s=res["eb_temp"]["s_reg"], init_corr=(0.6, 0.025),
-            maxiter=60, label="esrc_eb_global",
-        )
+        res["eb_global"] = _run_eb(False, True, 60, "esrc_eb_global",
+                                   init_s=res["eb_temp"]["s_reg"], init_corr=(0.6, 0.025))
         now_mod.atomic_write_json(out_json, res)
 
     starts = res.setdefault("eb_reg_starts", {})
@@ -860,11 +903,7 @@ def run_esrc_eb_multistart(P: dict, warm_lins: list[dict], pick_eb: list[int], o
     ]
     for sname, s0, c0 in start_specs:
         if sname not in starts:
-            starts[sname] = diag_mod.fit_eb_with_fun(
-                P, eb_lins, per_region=True, with_corr=True,
-                init_s=s0, init_corr=c0, maxiter=maxiter_reg,
-                label=f"esrc_eb_reg_{sname}",
-            )
+            starts[sname] = _run_eb(True, True, maxiter_reg, f"esrc_eb_reg_{sname}", init_s=s0, init_corr=c0)
             now_mod.atomic_write_json(out_json, res)
 
     best_key = min(starts, key=lambda k: starts[k]["fun"])
@@ -1544,8 +1583,17 @@ def main():
     ap.add_argument("--max-subjects", type=int, default=None)
     ap.add_argument("--max-images", type=int, default=None)
     ap.add_argument("--stop-after", choices=["scans", "glr", "warm", "eb", "all"], default="all")
+    ap.add_argument("--benchmark-t4", action="store_true")
     ap.add_argument("--allow-slow-cpu", action="store_true")
     args = ap.parse_args()
+
+    if args.benchmark_t4:
+        import subprocess
+        print("=== T4 GPU BENCHMARK ===", flush=True)
+        print(subprocess.getoutput("nvidia-smi --query-gpu=name,memory.used,memory.total,utilization.gpu --format=csv"), flush=True)
+        cfg = t4_gpu.select_t4_blocked_linalg_config("auto", verbose=True)
+        print(f"BENCH_RESULT={cfg}", flush=True)
+        return
 
     raw_dir, ckpt_dir, workdir = Path(args.raw_dir), Path(args.ckpt_dir), Path(args.workdir)
     local_2d_dir, model_dir = Path(args.local_2d_dir), Path(args.model_dir)
@@ -1579,9 +1627,12 @@ def main():
     if args.stop_after == "glr":
         return
 
-    linalg_device = select_linalg_device(args.device)
+    t4_cfg = t4_gpu.select_t4_blocked_linalg_config(args.device, verbose=True)
     s2m_gpu_device = select_f32_gpu_device(args.device)
-    print(f"[Compute] linalg_device={linalg_device if linalg_device is not None else 'NumPy/CPU'} | "
+    if s2m_gpu_device is not None:
+        now_mod.icp_align_and_s2m = t4_gpu.icp_align_and_s2m_fast_gpu
+    linalg_label = f"T4-blocked-CUDA(nb={t4_cfg['nb']},cu={t4_cfg['use_cu_small']})" if t4_cfg is not None else "NumPy/CPU"
+    print(f"[Compute] linalg_device={linalg_label} | "
           f"s2m_gpu_device={s2m_gpu_device if s2m_gpu_device is not None else 'CPU'}", flush=True)
 
     P = now_mod.load_problem_no_eye(gnm_path, sp_path, glr["landmark_indices"])
@@ -1598,8 +1649,9 @@ def main():
     gt_meas = np.stack([scans_dict[used_subjects[subj_ids[i]]]["meas_mm"] for i in range(n_imgs)], axis=0)
 
     # Stage 2A: Warm-start Bayes fits (incremental checkpointing every 200 imgs)
-    warm_lins = run_esrc_warm_fits(P, glr, ckpt_dir, device=linalg_device,
-                                   batch_size=args.batch_size, save_every=200)
+    warm_lins = run_esrc_warm_fits(P, glr, ckpt_dir, t4_cfg=t4_cfg,
+                                   batch_size=max(args.batch_size, 32) if t4_cfg is not None else args.batch_size,
+                                   save_every=200)
     hm_rmse_arr = np.asarray([x["hm_rmse"] for x in warm_lins], dtype=np.float64)
     yaw_arr = np.asarray([x["yaw_deg"] for x in warm_lins], dtype=np.float64)
     if args.stop_after == "warm":
@@ -1613,7 +1665,7 @@ def main():
             ffhq_eb = cand
             print(f"[Stage 2] loaded FFHQ EB from {args.ffhq_eb_json}", flush=True)
     pick_eb = pick_stratified_eb_indices(regimes, args.n_eb)
-    esrc_eb = run_esrc_eb_multistart(P, warm_lins, pick_eb, ckpt_dir / "esrc_in_domain_eb_stage.json")
+    esrc_eb = run_esrc_eb_multistart(P, warm_lins, pick_eb, ckpt_dir / "esrc_in_domain_eb_stage.json", t4_cfg=t4_cfg)
     if args.stop_after == "eb":
         return
 
@@ -1726,9 +1778,14 @@ def main():
             print(f"[cache fit] {mname}", flush=True)
         else:
             t0 = time.perf_counter()
-            al, Covs = now_mod.solve_batch_torch(
-                P, warm_lins, spec, batch_size=min(args.batch_size, 16), device=linalg_device,
-            )
+            if t4_cfg is not None:
+                al, Covs = t4_gpu.solve_batch_gpu_t4(
+                    P, warm_lins, spec, batch_size=min(max(args.batch_size, 24), 24), cfg=t4_cfg,
+                )
+            else:
+                al, Covs = now_mod.solve_batch_torch(
+                    P, warm_lins, spec, batch_size=min(args.batch_size, 16), device=None,
+                )
             v = P["mc"][None] + np.einsum("qdk,nk->nqd", P["mG"], al)
             mp = np.linalg.norm(v, axis=-1) * 1000.0
             u = v / np.linalg.norm(v, axis=-1, keepdims=True)
@@ -1751,10 +1808,17 @@ def main():
 
     # 10th method: empirical Ledoit-Wolf GLS-sandwich at gls_eb_global point estimate
     if len(pick_eb) >= 3:
-        lw_diag, al_lw, mp_lw, ms_lw, si_lw, sn_lw = compute_esrc_gls_emp_lw(
-            P, warm_lins, primary_eb["eb_global"], pick_eb,
-            method_data["gls_eb_global"]["alpha_id"], ckpt_dir, s2m_device=s2m_gpu_device,
-        )
+        if t4_cfg is not None:
+            lw_diag, al_lw, mp_lw, ms_lw, si_lw, sn_lw = t4_gpu.compute_gls_emp_lw_gpu_t4(
+                P, warm_lins, primary_eb["eb_global"], pick_eb,
+                method_data["gls_eb_global"]["alpha_id"], ckpt_dir,
+                cfg=t4_cfg, s2m_device=s2m_gpu_device, batch_size=16,
+            )
+        else:
+            lw_diag, al_lw, mp_lw, ms_lw, si_lw, sn_lw = compute_esrc_gls_emp_lw(
+                P, warm_lins, primary_eb["eb_global"], pick_eb,
+                method_data["gls_eb_global"]["alpha_id"], ckpt_dir, s2m_device=s2m_gpu_device,
+            )
         summary["gls_emp_lw_diag"] = lw_diag
         _eval_and_store("gls_global_sand_emp_lw", al_lw, mp_lw, ms_lw, si_lw, sn_lw,
                         reuse_from=("gls_eb_global", gls_ev_path))
