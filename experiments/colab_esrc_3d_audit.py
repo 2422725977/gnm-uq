@@ -175,6 +175,31 @@ def unpack_ragged_scans(data: dict) -> tuple[dict, list[str], list[str], np.ndar
     return scans_dict, subjects, stems, dists
 
 
+def select_linalg_device(device_arg: str = "auto"):
+    """Select CUDA device for batched float64 solve_ex/cholesky_ex at real problem sizes (643/713)."""
+    if device_arg == "cpu" or torch is None:
+        return None
+    if not torch.cuda.is_available():
+        if device_arg == "cuda":
+            raise RuntimeError("CUDA requested (--device cuda) but torch.cuda.is_available() is False")
+        return None
+    dev = torch.device("cuda")
+    try:
+        a = torch.eye(643, dtype=torch.float64, device=dev).unsqueeze(0).repeat(2, 1, 1).contiguous()
+        b = torch.ones((2, 643, 1), dtype=torch.float64, device=dev)
+        torch.linalg.solve_ex(a, b)
+        c = torch.eye(713, dtype=torch.float64, device=dev).unsqueeze(0).repeat(2, 1, 1).contiguous()
+        torch.linalg.cholesky_ex(c)
+        torch.cuda.synchronize()
+        return dev
+    except Exception as e:
+        if device_arg == "cuda":
+            raise
+        print(f"[Compute] PyTorch CUDA float64 linalg unsupported at real size 643/713 ({e}); "
+              "falling back to NumPy/LAPACK CPU", flush=True)
+        return None
+
+
 def select_f32_gpu_device(device_arg: str = "auto"):
     """Select CUDA device for float32 cdist/dgemm/Ericson S2M without requiring sm_75 cuSOLVER."""
     if device_arg == "cpu" or torch is None:
@@ -1554,7 +1579,7 @@ def main():
     if args.stop_after == "glr":
         return
 
-    linalg_device = now_mod.select_torch_device(args.device)
+    linalg_device = select_linalg_device(args.device)
     s2m_gpu_device = select_f32_gpu_device(args.device)
     print(f"[Compute] linalg_device={linalg_device if linalg_device is not None else 'NumPy/CPU'} | "
           f"s2m_gpu_device={s2m_gpu_device if s2m_gpu_device is not None else 'CPU'}", flush=True)
